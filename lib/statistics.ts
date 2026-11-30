@@ -1,314 +1,552 @@
-import type { CaseStudyDossier, ProjectCategory, CommissionScope } from './monograph-data';
+import type {
+  BudgetBracket,
+  ChapterId,
+  CommissionServiceId,
+} from './monograph-data';
 
 /**
- * Pure statistical, geometric, filtering, and validation functions
- * decoupled from React UI components for deterministic unit testing.
+ * Pure deterministic logic for commission slip validation, reference ID generation,
+ * chapter scroll resolution, and video transition timing thresholds.
  */
 
-export interface GaussianPoint {
-  x: number;
-  y: number;
-}
+export const VIDEO_REVEAL_TIME_SECONDS = 4.15;
+export const VIDEO_DISSOLVE_TIME_SECONDS = 5.4;
 
-export interface DistributionTelemetry {
-  mean: number;
-  stdDev: number;
-  variance: number;
-  peakDensity: number;
-  ci95Low: number;
-  ci95High: number;
-  pWithinOneSigma: number;
-  pTailBeyondZero: number;
-  zScoreAtZero: number;
-}
-
-/**
- * Abramowitz & Stegun approximation (formula 7.1.26) for the error function erf(x).
- * Maximum error < 1.5e-7.
- */
-export function erf(x: number): number {
-  const sign = x < 0 ? -1 : 1;
-  const absX = Math.abs(x);
-  const a1 = 0.254829592;
-  const a2 = -0.284496736;
-  const a3 = 1.421413741;
-  const a4 = -1.453152027;
-  const a5 = 1.061405429;
-  const p = 0.3275911;
-
-  const t = 1 / (1 + p * absX);
-  const poly = ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t;
-  const y = 1 - poly * Math.exp(-absX * absX);
-  return sign * y;
-}
-
-/**
- * Normal (Gaussian) probability density function f(x; mu, sigma).
- */
-export function normalPdf(x: number, mean: number, stdDev: number): number {
-  const safeSigma = Math.max(stdDev, 0.05);
-  const coeff = 1 / (safeSigma * Math.sqrt(2 * Math.PI));
-  const exponent = -0.5 * Math.pow((x - mean) / safeSigma, 2);
-  return coeff * Math.exp(exponent);
-}
-
-/**
- * Normal cumulative distribution function Phi((x - mu) / sigma).
- */
-export function normalCdf(x: number, mean: number, stdDev: number): number {
-  const safeSigma = Math.max(stdDev, 0.05);
-  return 0.5 * (1 + erf((x - mean) / (safeSigma * Math.SQRT2)));
-}
-
-/**
- * Computes exact real-time statistical telemetry for the Gaussian Distribution Plotter.
- */
-export function computeDistributionStats(
-  mean: number,
-  stdDev: number
-): DistributionTelemetry {
-  const safeSigma = Math.max(stdDev, 0.2);
-  const variance = safeSigma * safeSigma;
-  const peakDensity = normalPdf(mean, mean, safeSigma);
-  const ci95Low = mean - 1.96 * safeSigma;
-  const ci95High = mean + 1.96 * safeSigma;
-  const pWithinOneSigma =
-    normalCdf(mean + safeSigma, mean, safeSigma) -
-    normalCdf(mean - safeSigma, mean, safeSigma);
-  // Two-tailed p-value testing H0: mu = 0 for a single-observation z = |mean / sigma|
-  const zScoreAtZero = mean / safeSigma;
-  const pTailBeyondZero = 2 * (1 - normalCdf(Math.abs(zScoreAtZero), 0, 1));
-
-  return {
-    mean,
-    stdDev: safeSigma,
-    variance,
-    peakDensity,
-    ci95Low,
-    ci95High,
-    pWithinOneSigma,
-    pTailBeyondZero,
-    zScoreAtZero,
-  };
-}
-
-/**
- * Samples evenly spaced (x, pdf(x)) points across [xMin, xMax].
- */
-export function generateGaussianPoints(
-  mean: number,
-  stdDev: number,
-  xMin = -5,
-  xMax = 5,
-  steps = 120
-): GaussianPoint[] {
-  const points: GaussianPoint[] = [];
-  const safeSteps = Math.max(steps, 10);
-  const dx = (xMax - xMin) / safeSteps;
-  for (let i = 0; i <= safeSteps; i++) {
-    const x = xMin + i * dx;
-    points.push({ x, y: normalPdf(x, mean, stdDev) });
-  }
-  return points;
-}
-
-/**
- * 3D point & isometric orthographic projection for the Architectural Pavilion drafting canvas.
- */
-export interface Point3D {
-  x: number;
-  y: number;
-  z: number;
-}
-
-export interface Point2D {
-  x: number;
-  y: number;
-  depth: number;
-}
-
-export interface WireframeEdge {
-  from: Point3D;
-  to: Point3D;
-  accent?: boolean;
-  dashed?: boolean;
-}
-
-/**
- * Projects a 3D architectural coordinate into 2D canvas space using yaw (rotationDeg)
- * and pitch (elevationDeg) orthographic projection.
- */
-export function projectIsometricPoint(
-  point: Point3D,
-  rotationDeg: number,
-  elevationDeg: number,
-  scale: number,
-  centerX: number,
-  centerY: number
-): Point2D {
-  const yaw = (rotationDeg * Math.PI) / 180;
-  const pitch = (elevationDeg * Math.PI) / 180;
-
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
-  const cosP = Math.cos(pitch);
-  const sinP = Math.sin(pitch);
-
-  // Rotate around vertical Y axis
-  const rx = point.x * cosY - point.z * sinY;
-  const rz = point.x * sinY + point.z * cosY;
-
-  // Tilt by elevation pitch around X axis
-  const ry = point.y * cosP - rz * sinP;
-  const depth = point.y * sinP + rz * cosP;
-
-  return {
-    x: centerX + rx * scale,
-    y: centerY - ry * scale,
-    depth,
-  };
-}
-
-/**
- * Generates an architectural modernist monograph pavilion (plinth, colonnade,
- * cantilevered roof slab, skylight oculus, and subtle datum reference grid).
- */
-export function buildPavilionEdges(): WireframeEdge[] {
-  const edges: WireframeEdge[] = [];
-
-  const addBox = (
-    x0: number,
-    y0: number,
-    z0: number,
-    x1: number,
-    y1: number,
-    z1: number,
-    accent = false
-  ) => {
-    const v: Point3D[] = [
-      { x: x0, y: y0, z: z0 },
-      { x: x1, y: y0, z: z0 },
-      { x: x1, y: y0, z: z1 },
-      { x: x0, y: y0, z: z1 },
-      { x: x0, y: y1, z: z0 },
-      { x: x1, y: y1, z: z0 },
-      { x: x1, y: y1, z: z1 },
-      { x: x0, y: y1, z: z1 },
-    ];
-    const pairs: Array<[number, number]> = [
-      [0, 1], [1, 2], [2, 3], [3, 0],
-      [4, 5], [5, 6], [6, 7], [7, 4],
-      [0, 4], [1, 5], [2, 6], [3, 7],
-    ];
-    for (const [a, b] of pairs) {
-      edges.push({ from: v[a], to: v[b], accent });
-    }
-  };
-
-  // Datum ground grid (dashed)
-  for (let i = -2; i <= 2; i++) {
-    edges.push({
-      from: { x: i * 0.9, y: -0.75, z: -1.8 },
-      to: { x: i * 0.9, y: -0.75, z: 1.8 },
-      dashed: true,
-    });
-    edges.push({
-      from: { x: -1.8, y: -0.75, z: i * 0.9 },
-      to: { x: 1.8, y: -0.75, z: i * 0.9 },
-      dashed: true,
-    });
-  }
-
-  // Stepped travertine plinth
-  addBox(-1.45, -0.75, -1.05, 1.45, -0.52, 1.05, false);
-  addBox(-1.25, -0.52, -0.88, 1.25, -0.36, 0.88, false);
-
-  // Inner gallery monolith core (terracotta architectural accent)
-  addBox(-0.62, -0.36, -0.44, 0.28, 0.62, 0.36, true);
-
-  // Four slender structural perimeter columns
-  const columnCoords: Array<[number, number]> = [
-    [-1.12, -0.74],
-    [1.12, -0.74],
-    [1.12, 0.74],
-    [-1.12, 0.74],
-    [0.52, -0.74],
-    [0.52, 0.74],
-  ];
-  for (const [cx, cz] of columnCoords) {
-    edges.push({
-      from: { x: cx, y: -0.36, z: cz },
-      to: { x: cx, y: 0.64, z: cz },
-    });
-  }
-
-  // Cantilevered upper roof slab
-  addBox(-1.38, 0.64, -0.96, 1.52, 0.82, 0.96, false);
-
-  // Roof clerestory / skylight lantern (accented)
-  addBox(-0.36, 0.82, -0.32, 0.72, 1.06, 0.32, true);
-
-  // Architectural diagonal truss / golden-ratio tension line
-  edges.push({
-    from: { x: -1.12, y: 0.64, z: 0.74 },
-    to: { x: 1.52, y: 0.82, z: -0.96 },
-    accent: true,
-    dashed: true,
-  });
-
-  return edges;
-}
-
-/**
- * Deterministic filter for Case-Study Dossiers on Folio 02 (Works).
- */
-export function filterProjects(
-  dossiers: CaseStudyDossier[],
-  category: ProjectCategory
-): CaseStudyDossier[] {
-  if (category === 'ALL') return dossiers;
-  return dossiers.filter((item) => item.category === category);
-}
-
-/**
- * Commission slip input & validation logic for Folio 05 (Booking).
- */
-export interface CommissionFormInput {
+export interface CommissionSlipInput {
   name: string;
   email: string;
-  scopes: CommissionScope[];
+  services: CommissionServiceId[];
+  budget: BudgetBracket | '';
   brief: string;
 }
 
-export interface CommissionValidationResult {
+export interface CommissionSlipValidation {
   valid: boolean;
-  errors: Partial<Record<'name' | 'email' | 'scopes' | 'brief', string>>;
+  errors: Partial<Record<'name' | 'email' | 'services' | 'budget' | 'brief', string>>;
 }
 
-export function validateCommissionForm(
-  input: CommissionFormInput
-): CommissionValidationResult {
-  const errors: CommissionValidationResult['errors'] = {};
+export const COMMISSION_LIMITS = {
+  nameMin: 2,
+  nameMax: 120,
+  emailMin: 5,
+  emailMax: 160,
+  briefMin: 10,
+  briefMax: 2000,
+  adminNoteMax: 1000,
+  servicesMax: 4,
+} as const;
 
-  if (!input.name.trim() || input.name.trim().length < 2) {
-    errors.name = 'Please enter your name or organization (at least 2 characters).';
+export function validateCommissionSlip(
+  input: CommissionSlipInput
+): CommissionSlipValidation {
+  const errors: CommissionSlipValidation['errors'] = {};
+  const trimmedName = input.name.trim();
+  const trimmedEmail = input.email.trim();
+  const trimmedBrief = input.brief.trim();
+
+  if (trimmedName.length < COMMISSION_LIMITS.nameMin) {
+    errors.name = 'Please enter your name or organization (minimum 2 characters).';
+  } else if (trimmedName.length > COMMISSION_LIMITS.nameMax) {
+    errors.name = `Maximum ${COMMISSION_LIMITS.nameMax} characters allowed.`;
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!input.email.trim() || !emailPattern.test(input.email.trim())) {
-    errors.email = 'Please provide a valid work or studio email address.';
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (
+    trimmedEmail.length < COMMISSION_LIMITS.emailMin ||
+    trimmedEmail.length > COMMISSION_LIMITS.emailMax ||
+    !emailRegex.test(trimmedEmail)
+  ) {
+    errors.email = 'Please provide a valid email address.';
   }
 
-  if (input.scopes.length === 0) {
-    errors.scopes = 'Select at least one commission scope.';
+  if (input.services.length === 0 || input.services.length > COMMISSION_LIMITS.servicesMax) {
+    errors.services = 'Select at least one service discipline.';
   }
 
-  if (!input.brief.trim() || input.brief.trim().length < 12) {
-    errors.brief = 'Please share a concise project brief (at least 12 characters).';
+  if (!input.budget) {
+    errors.budget = 'Select an estimated budget bracket.';
+  }
+
+  if (trimmedBrief.length < COMMISSION_LIMITS.briefMin) {
+    errors.brief = 'Share a concise project brief (minimum 10 characters).';
+  } else if (trimmedBrief.length > COMMISSION_LIMITS.briefMax) {
+    errors.brief = `Maximum ${COMMISSION_LIMITS.briefMax} characters allowed.`;
   }
 
   return {
     valid: Object.keys(errors).length === 0,
     errors,
   };
+}
+
+/**
+ * Generates a deterministic studio archival reference ID (e.g. MN-2026-4812).
+ */
+export function generateReferenceId(date: Date, seedText: string): string {
+  const year = date.getFullYear();
+  let hash = 0;
+  for (let i = 0; i < seedText.length; i++) {
+    hash = (hash * 31 + seedText.charCodeAt(i)) % 9000;
+  }
+  const code = String(1000 + ((hash + date.getSeconds() * 13 + date.getMilliseconds()) % 9000)).slice(0, 4);
+  return `MN-${year}-${code}`;
+}
+
+/**
+ * Resolves the active book chapter from measured section top offsets relative to viewport.
+ */
+export function resolveActiveChapter(
+  offsets: Array<{ id: ChapterId; top: number }>,
+  thresholdPx = 180
+): ChapterId {
+  if (offsets.length === 0) return 'index';
+  let active: ChapterId = offsets[0].id;
+  for (const item of offsets) {
+    if (item.top <= thresholdPx) {
+      active = item.id;
+    }
+  }
+  return active;
+}
+
+/**
+ * Computes normalized vertical reading progress in [0, 1] for the brass navbar progress line.
+ */
+export function computeReadingProgress(
+  scrollY: number,
+  documentHeight: number,
+  viewportHeight: number
+): number {
+  const scrollable = Math.max(0, documentHeight - viewportHeight);
+  if (scrollable <= 0) return 0;
+  return Math.max(0, Math.min(1, scrollY / scrollable));
+}
+
+export interface ChapterMetric {
+  id: ChapterId;
+  /** Document Y offset where this chapter begins */
+  top: number;
+  /** Rendered height of this chapter section */
+  height: number;
+}
+
+export interface ChapterProgressSegment {
+  id: ChapterId;
+  /** Normalized scroll depth within this chapter in [0, 1] */
+  progress: number;
+  status: 'read' | 'active' | 'upcoming';
+}
+
+export interface MonographScrollState {
+  activeChapter: ChapterId;
+  overallProgress: number;
+  segments: ChapterProgressSegment[];
+}
+
+/**
+ * Computes live scroll depth across all four chapters of the monograph.
+ * Each chapter's span runs from its own start Y to the next chapter's start Y
+ * (and to maxScroll for the final chapter), ensuring smooth 0 -> 1 progression
+ * per chapter and clean 100% completion when reaching the end of the book.
+ */
+export function computeChapterProgress(
+  chapters: ChapterMetric[],
+  scrollY: number,
+  documentHeight: number,
+  viewportHeight: number,
+  readingOffsetPx = 180
+): MonographScrollState {
+  const overallProgress = computeReadingProgress(
+    scrollY,
+    documentHeight,
+    viewportHeight
+  );
+
+  if (chapters.length === 0) {
+    return {
+      activeChapter: 'index',
+      overallProgress,
+      segments: [],
+    };
+  }
+
+  const maxScroll = Math.max(0, documentHeight - viewportHeight);
+  const clampedScrollY = Math.max(0, Math.min(maxScroll, scrollY));
+  const atBottom = maxScroll > 0 && clampedScrollY >= maxScroll - 2;
+
+  // Activation scroll position for each chapter:
+  // Chapter 0 activates at 0; chapter i > 0 activates when its top reaches readingOffsetPx.
+  const activationScrolls = chapters.map((ch, idx) =>
+    idx === 0 ? 0 : Math.max(0, Math.min(maxScroll, ch.top - readingOffsetPx))
+  );
+
+  // Enforce monotonic boundaries in case two chapters are very close
+  for (let i = 1; i < activationScrolls.length; i++) {
+    if (activationScrolls[i] < activationScrolls[i - 1]) {
+      activationScrolls[i] = activationScrolls[i - 1];
+    }
+  }
+
+  let activeIndex = 0;
+  if (atBottom) {
+    activeIndex = chapters.length - 1;
+  } else {
+    for (let i = 0; i < chapters.length; i++) {
+      if (clampedScrollY >= activationScrolls[i]) {
+        activeIndex = i;
+      }
+    }
+  }
+
+  const segments: ChapterProgressSegment[] = chapters.map((ch, idx) => {
+    const startScroll = activationScrolls[idx];
+    const endScroll =
+      idx < chapters.length - 1
+        ? activationScrolls[idx + 1]
+        : maxScroll;
+
+    let progress: number;
+    if (atBottom) {
+      progress = 1;
+    } else if (clampedScrollY <= 0 && idx === 0) {
+      progress = 0;
+    } else if (idx < activeIndex) {
+      progress = 1;
+    } else if (idx > activeIndex) {
+      progress = 0;
+    } else {
+      const span = endScroll - startScroll;
+      progress =
+        span <= 0
+          ? 1
+          : Math.max(0, Math.min(1, (clampedScrollY - startScroll) / span));
+    }
+
+    const status: ChapterProgressSegment['status'] =
+      idx < activeIndex ? 'read' : idx === activeIndex ? 'active' : 'upcoming';
+
+    return {
+      id: ch.id,
+      progress,
+      status,
+    };
+  });
+
+  return {
+    activeChapter: chapters[activeIndex].id,
+    overallProgress,
+    segments,
+  };
+}
+
+export interface ResolvedSectionTarget {
+  chapterId: ChapterId;
+  subAnchorId?: string;
+}
+
+/**
+ * Maps any monograph section or sub-section anchor ID to its owning chapter.
+ */
+export function resolveSectionTarget(sectionId: string): ResolvedSectionTarget {
+  switch (sectionId) {
+    case 'act-index':
+    case 'index':
+      return { chapterId: 'index' };
+    case 'act-plates':
+    case 'plates':
+      return { chapterId: 'plates' };
+    case 'act-practice':
+    case 'practice':
+      return { chapterId: 'practice' };
+    case 'act-profile':
+      return { chapterId: 'practice', subAnchorId: 'act-profile' };
+    case 'act-commission':
+    case 'commission':
+      return { chapterId: 'commission' };
+    default:
+      return { chapterId: 'index' };
+  }
+}
+
+/**
+ * Computes horizontal page-flip direction between two monograph chapters.
+ * Returns 1 for forward turns (slide right-to-left) and -1 for backward turns (left-to-right).
+ */
+export function computeChapterFlipDirection(
+  fromChapter: ChapterId,
+  toChapter: ChapterId,
+  chapterOrder: readonly ChapterId[]
+): 1 | -1 {
+  const fromIdx = chapterOrder.indexOf(fromChapter);
+  const toIdx = chapterOrder.indexOf(toChapter);
+  if (fromIdx === -1 || toIdx === -1) return 1;
+  return toIdx >= fromIdx ? 1 : -1;
+}
+
+/**
+ * Evaluates a touch gesture to determine whether a horizontal swipe should turn
+ * to the next (+1) or previous (-1) monograph chapter without interfering with vertical scroll.
+ */
+export function resolveSwipeTurn(
+  deltaX: number,
+  deltaY: number,
+  minDistancePx = 64
+): 1 | -1 | 0 {
+  const absX = Math.abs(deltaX);
+  const absY = Math.abs(deltaY);
+  if (absX < minDistancePx) return 0;
+  if (absX < absY * 1.6) return 0;
+  // Swiping left (negative deltaX) advances forward to the next chapter (+1)
+  return deltaX < 0 ? 1 : -1;
+}
+
+/**
+ * Computes four-chapter reading progress in paginated folio mode where one chapter
+ * is active at a time and the reader scrolls vertically within longer chapters.
+ */
+export function computePaginatedBookProgress(
+  activeChapter: ChapterId,
+  chapterOrder: readonly ChapterId[],
+  scrollY: number,
+  documentHeight: number,
+  viewportHeight: number
+): MonographScrollState {
+  if (chapterOrder.length === 0) {
+    return {
+      activeChapter: 'index',
+      overallProgress: 0,
+      segments: [],
+    };
+  }
+
+  const activeIdx = Math.max(0, chapterOrder.indexOf(activeChapter));
+  const scrollable = Math.max(0, documentHeight - viewportHeight);
+  const hasVerticalScroll = scrollable > 16;
+
+  let localProgress: number;
+  if (!hasVerticalScroll) {
+    localProgress = 1;
+  } else {
+    const rawRatio = Math.max(0, Math.min(1, scrollY / scrollable));
+    // Chapter 01 starts cleanly at 0 at the top of the book; Chapters 02-04 show an
+    // immediate entry fill (0.12) that progresses smoothly to 1.0 at the bottom of the chapter.
+    localProgress = activeIdx === 0 ? rawRatio : 0.12 + 0.88 * rawRatio;
+  }
+
+  const segments: ChapterProgressSegment[] = chapterOrder.map((id, idx) => {
+    if (idx < activeIdx) {
+      return { id, progress: 1, status: 'read' };
+    }
+    if (idx > activeIdx) {
+      return { id, progress: 0, status: 'upcoming' };
+    }
+    return { id, progress: localProgress, status: 'active' };
+  });
+
+  const overallProgress = Math.max(
+    0,
+    Math.min(1, (activeIdx + localProgress) / chapterOrder.length)
+  );
+
+  return {
+    activeChapter: chapterOrder[activeIdx],
+    overallProgress,
+    segments,
+  };
+}
+
+export interface ViewportPositionMetrics {
+  pageNumber: number;
+  totalPages: number;
+  formattedPage: string;
+  formattedTotal: string;
+  progressRatio: number;
+  percent: number;
+  formattedPercent: string;
+  chapterTicks: number[];
+}
+
+/**
+ * Pure presentation math for the minimal viewport-edge monograph progress bar:
+ * derives 1-indexed folio position, clamped normalized fill ratio, percentage label,
+ * and evenly spaced chapter-boundary tick positions in (0, 1).
+ */
+export function computeViewportPositionMetrics(
+  activeChapter: ChapterId,
+  chapterOrder: readonly ChapterId[],
+  overallProgress: number
+): ViewportPositionMetrics {
+  const totalPages = Math.max(1, chapterOrder.length);
+  const rawIdx = chapterOrder.indexOf(activeChapter);
+  const pageNumber = rawIdx >= 0 ? rawIdx + 1 : 1;
+  const progressRatio = Number.isFinite(overallProgress)
+    ? Math.max(0, Math.min(1, overallProgress))
+    : 0;
+  const percent = Math.round(progressRatio * 100);
+
+  const chapterTicks: number[] = [];
+  for (let i = 1; i < totalPages; i++) {
+    chapterTicks.push(i / totalPages);
+  }
+
+  return {
+    pageNumber,
+    totalPages,
+    formattedPage: String(pageNumber).padStart(2, '0'),
+    formattedTotal: String(totalPages).padStart(2, '0'),
+    progressRatio,
+    percent,
+    formattedPercent: `${String(percent).padStart(2, '0')}%`,
+    chapterTicks,
+  };
+}
+
+export type AmbientSoundscapePhase = 'idle' | 'playing' | 'ended' | 'muted';
+
+export interface AmbientSoundscapeState {
+  phase: AmbientSoundscapePhase;
+  targetGain: number;
+  fadeDurationSec: number;
+}
+
+export const AMBIENT_TARGET_GAIN = 0.11;
+export const AMBIENT_END_THRESHOLD = 0.94;
+
+/**
+ * Pure lifecycle state machine for the Architect's Monograph ambient soundscape:
+ * - 'muted': user toggled audio off (fast 0.65s fade-out)
+ * - 'idle': book is closed / intro standby (1.4s fade-out on close)
+ * - 'ended': reader reached the final colophon of CH. 04 (>= 94% reading progress -> 3.0s fade-out)
+ * - 'playing': reader is inside the opened monograph (smooth 3.0s intro crossfade or 2.2s resume swell)
+ */
+export function resolveAmbientSoundscapeState(input: {
+  soundEnabled: boolean;
+  contentRevealed: boolean;
+  introActive: boolean;
+  activeChapter: ChapterId;
+  readingProgress: number;
+}): AmbientSoundscapeState {
+  if (!input.soundEnabled) {
+    return { phase: 'muted', targetGain: 0, fadeDurationSec: 0.65 };
+  }
+  if (!input.contentRevealed) {
+    return { phase: 'idle', targetGain: 0, fadeDurationSec: 1.4 };
+  }
+  const clampedProgress = Number.isFinite(input.readingProgress)
+    ? Math.max(0, Math.min(1, input.readingProgress))
+    : 0;
+  if (
+    input.activeChapter === 'commission' &&
+    clampedProgress >= AMBIENT_END_THRESHOLD
+  ) {
+    return { phase: 'ended', targetGain: 0, fadeDurationSec: 3.0 };
+  }
+  return {
+    phase: 'playing',
+    targetGain: AMBIENT_TARGET_GAIN,
+    fadeDurationSec: input.introActive ? 3.0 : 2.2,
+  };
+}
+
+export type MonographKeyAction =
+  | { type: 'chapter'; target: ChapterId }
+  | { type: 'toggle-margin-notes' }
+  | { type: 'close-book' }
+  | { type: 'none' };
+
+/**
+ * Pure keyboard navigation dispatcher for the opened monograph:
+ * - ArrowRight / ArrowLeft flip forward and backward through the four chapters.
+ * - 1-4 jump directly to Chapters 01-04.
+ * - Escape returns to the main view (CH. 01 INDEX) from Chapters 02-04,
+ *   or closes the book back to the Introduction when already on CH. 01 INDEX.
+ * - M toggles Margin Notes.
+ * Yields safely whenever a modal/drawer overlay owns keyboard focus.
+ */
+export function resolveMonographKeyAction(
+  key: string,
+  state: {
+    activeChapter: ChapterId;
+    chapterOrder: readonly ChapterId[];
+    hasOpenOverlay: boolean;
+  }
+): MonographKeyAction {
+  if (state.hasOpenOverlay) {
+    return { type: 'none' };
+  }
+
+  const idx = state.chapterOrder.indexOf(state.activeChapter);
+
+  if (key === '1' && state.chapterOrder[0]) {
+    return { type: 'chapter', target: state.chapterOrder[0] };
+  }
+  if (key === '2' && state.chapterOrder[1]) {
+    return { type: 'chapter', target: state.chapterOrder[1] };
+  }
+  if (key === '3' && state.chapterOrder[2]) {
+    return { type: 'chapter', target: state.chapterOrder[2] };
+  }
+  if (key === '4' && state.chapterOrder[3]) {
+    return { type: 'chapter', target: state.chapterOrder[3] };
+  }
+  if (key === 'ArrowRight') {
+    if (idx >= 0 && idx < state.chapterOrder.length - 1) {
+      return { type: 'chapter', target: state.chapterOrder[idx + 1] };
+    }
+    return { type: 'none' };
+  }
+  if (key === 'ArrowLeft') {
+    if (idx > 0) {
+      return { type: 'chapter', target: state.chapterOrder[idx - 1] };
+    }
+    return { type: 'none' };
+  }
+  if (key === 'Escape') {
+    if (state.activeChapter !== 'index') {
+      return { type: 'chapter', target: 'index' };
+    }
+    return { type: 'close-book' };
+  }
+  if (key === 'm' || key === 'M') {
+    return { type: 'toggle-margin-notes' };
+  }
+
+  return { type: 'none' };
+}
+
+/**
+ * Cycles safely between exhibition plates inside the 2-page spread modal.
+ */
+export function getAdjacentPlateIndex(
+  currentIndex: number,
+  total: number,
+  direction: 'prev' | 'next'
+): number {
+  if (total <= 0) return 0;
+  const delta = direction === 'next' ? 1 : -1;
+  return (currentIndex + delta + total) % total;
+}
+
+/**
+ * Evaluates intro video synchronization phase based on current playback seconds:
+ * - opening (< 4.15s): book opens and camera descends toward cotton paper
+ * - handoff (4.15s..5.4s): cotton paper fills frame; editorial UI draws directly on top
+ * - dissolving (>= 5.4s): video visually dissolves onto pixel-matched static paper while piano finishes
+ */
+export function evaluateVideoRevealPhase(
+  currentTimeSeconds: number,
+  durationSeconds?: number
+): 'opening' | 'handoff' | 'dissolving' {
+  const effectiveDissolve =
+    durationSeconds && Number.isFinite(durationSeconds) && durationSeconds > 0
+      ? Math.min(VIDEO_DISSOLVE_TIME_SECONDS, Math.max(durationSeconds - 0.6, VIDEO_REVEAL_TIME_SECONDS))
+      : VIDEO_DISSOLVE_TIME_SECONDS;
+
+  if (currentTimeSeconds >= effectiveDissolve) {
+    return 'dissolving';
+  }
+  if (currentTimeSeconds >= VIDEO_REVEAL_TIME_SECONDS) {
+    return 'handoff';
+  }
+  return 'opening';
 }

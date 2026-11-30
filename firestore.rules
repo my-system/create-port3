@@ -1,0 +1,161 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net — default deny everything unless explicitly matched below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'yusufdarwis440@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprint: CommissionSlip ---
+    function isValidCommission(data) {
+      return data.keys().hasAll([
+          'referenceId',
+          'name',
+          'email',
+          'services',
+          'budget',
+          'brief',
+          'locale',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceId',
+          'name',
+          'email',
+          'services',
+          'budget',
+          'brief',
+          'locale',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.referenceId is string
+        && data.referenceId.size() == 12
+        && data.referenceId.matches('^MN-[0-9]{4}-[0-9]{4}$')
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 120
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.services is list
+        && data.services.size() >= 1
+        && data.services.size() <= 4
+        && data.services[0] is string
+        && data.services.hasOnly([
+          'uiux-cro',
+          'creative-web',
+          'bi-analytics',
+          'full-product'
+        ])
+        && data.budget is string
+        && data.budget.size() <= 32
+        && data.budget in [
+          '$3K – $7K',
+          '$7K – $15K',
+          '$15K – $30K',
+          'RETAINER / CUSTOM'
+        ]
+        && data.brief is string
+        && data.brief.size() >= 10
+        && data.brief.size() <= 2000
+        && data.locale is string
+        && data.locale.size() == 2
+        && data.locale in ['en', 'id']
+        && data.status is string
+        && data.status.size() <= 16
+        && data.status in ['new', 'reviewed', 'archived']
+        && data.adminNote is string
+        && data.adminNote.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isCommissionImmutableFieldsUnchanged() {
+      return incoming().referenceId == existing().referenceId
+        && incoming().name == existing().name
+        && incoming().email == existing().email
+        && incoming().services == existing().services
+        && incoming().budget == existing().budget
+        && incoming().brief == existing().brief
+        && incoming().locale == existing().locale
+        && incoming().createdAt == existing().createdAt;
+    }
+
+    // --- Collection: /commissions/{commissionId} ---
+    match /commissions/{commissionId} {
+      // PII Isolation: Only verified studio admin can read or list client commissions
+      allow get: if isValidId(commissionId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public intake: strictly schema-validated initial creation only
+      allow create: if isValidId(commissionId)
+        && isValidCommission(incoming())
+        && incoming().referenceId == commissionId
+        && incoming().status == 'new'
+        && incoming().adminNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-Based Update: strictly verified studio admin triage updates only
+      allow update: if isValidId(commissionId)
+        && isValidCommission(incoming())
+        && isAdmin()
+        && isCommissionImmutableFieldsUnchanged()
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Studio triage status / private note update
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+        );
+
+      allow delete: if isValidId(commissionId) && isAdmin();
+    }
+
+    // --- Collection: /admins/{adminUid} ---
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isVerifiedUser() && (
+        request.auth.uid == adminUid || isAdmin()
+      );
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

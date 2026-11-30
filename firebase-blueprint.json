@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "CommissionSlip": {
+      "title": "CommissionSlip",
+      "description": "Studio B2B project commission inquiry submitted by a prospective client and managed privately by the studio owner.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^MN-[0-9]{4}-[0-9]{4}$",
+          "description": "Archival monograph reference identifier matching the Firestore document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Client name or organization."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Client work email address (PII — readable only by studio admin)."
+        },
+        "services": {
+          "type": "array",
+          "description": "Selected studio disciplines (1 to 4 allowlisted service IDs).",
+          "enum": [
+            "uiux-cro",
+            "creative-web",
+            "bi-analytics",
+            "full-product"
+          ]
+        },
+        "budget": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "$3K – $7K",
+            "$7K – $15K",
+            "$15K – $30K",
+            "RETAINER / CUSTOM"
+          ],
+          "description": "Selected estimated budget bracket."
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Project goals, deliverables, and target timeline."
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 2,
+          "enum": [
+            "en",
+            "id"
+          ],
+          "description": "Language active when the client submitted the commission slip."
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": [
+            "new",
+            "reviewed",
+            "archived"
+          ],
+          "description": "Studio triage status. Must be 'new' on creation; only admin may transition."
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Internal studio triage note writable exclusively by verified studio admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp (must equal request.time on create, immutable thereafter)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp (must equal request.time on create and update)."
+        }
+      },
+      "required": [
+        "referenceId",
+        "name",
+        "email",
+        "services",
+        "budget",
+        "brief",
+        "locale",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator roster record used for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin"
+          ],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "role",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/commissions/{commissionId}": {
+      "schema": {
+        "$ref": "#/entities/CommissionSlip"
+      },
+      "description": "Stores submitted client commission slips. Publicly creatable with strict schema & initial-state validation; readable, updatable, and deletable exclusively by verified studio admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Stores explicit admin UID records for role-based access control."
+    }
+  }
+}

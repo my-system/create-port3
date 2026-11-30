@@ -1,548 +1,502 @@
-export type FolioId = 'index' | 'works' | 'lab' | 'stats' | 'booking';
+export type Locale = 'en' | 'id';
 
-export type ProjectCategory =
-  | 'ALL'
-  | 'INTERACTIVE WEB'
-  | 'UI/UX & 3D'
-  | 'DATA & AI';
+export type ChapterId = 'index' | 'plates' | 'practice' | 'commission';
 
-export interface FolioTabMeta {
-  id: FolioId;
+export interface ChapterMeta {
+  id: ChapterId;
+  code: string;
+  sectionId: string;
+  label: Record<Locale, string>;
+}
+
+export interface TocItem {
   number: string;
-  label: string;
-  title: string;
-  shortcut: string;
+  targetId: string;
+  title: Record<Locale, string>;
+  meta: Record<Locale, string>;
+  previewTag: Record<Locale, string>;
+  previewHeadline: Record<Locale, string>;
+  previewDetail: Record<Locale, string>;
 }
 
-export interface DossierLens {
-  id: 'design' | 'engineering' | 'impact';
-  roman: string;
-  label: string;
-  headline: string;
-  narrative: string;
-  specifications: Array<{ label: string; value: string }>;
-}
-
-export interface CaseStudyDossier {
+export interface ExhibitionPlate {
   id: string;
-  number: string;
-  slug: string;
+  plateNumber: string;
   title: string;
-  subtitle: string;
-  category: Exclude<ProjectCategory, 'ALL'>;
-  projectType: string;
+  subtitle: Record<Locale, string>;
   year: string;
   client: string;
-  role: string;
-  metaLine: string;
-  summary: string;
-  featured: boolean;
-  metrics: Array<{ value: string; label: string; context: string }>;
+  role: Record<Locale, string>;
+  metrics: [string, string, string];
+  summary: Record<Locale, string>;
   stack: string[];
   liveUrl: string;
-  sourceUrl: string;
-  lenses: DossierLens[];
+  spread: {
+    problem: Record<Locale, string>;
+    architecture: Record<Locale, string>;
+    outcome: Record<Locale, string>;
+    kpis: Array<{ value: string; label: Record<Locale, string> }>;
+  };
 }
 
-export interface CapabilityPillar {
+export interface CapabilityColumn {
   number: string;
   title: string;
-  subtitle: string;
-  proficiency: number; // 0-100
-  tools: string[];
-  note: string;
-}
-
-export interface CareerEntry {
-  period: string;
-  role: string;
-  organization: string;
-  location: string;
-  highlights: string;
+  subtitle: Record<Locale, string>;
+  description: Record<Locale, string>;
+  deliverables: Record<Locale, string[]>;
 }
 
 export const MEDIA_ASSETS = {
   startFrame: '/assets/aistudio/Black_book_on_stone_desk_6808f7eb_7e98ac96.jpg',
-  introIdle: '/assets/aistudio/Book_on_travertine_table_0efc3ab5_1080p_05ecd396.mp4',
+  introIdle: '/assets/aistudio/Botanical_shadows_swaying_on_book_2106054c_1080p_f6b06240.mp4',
   introOpen: '/assets/aistudio/Book_opening_on_desk_4abb9b99_1080p_9bb5676e.mp4',
   paperBg: '/assets/aistudio/Blank_paper_in_morning_light_dcf18a58_16b1e43b.jpg',
 } as const;
 
-export const FOLIO_TABS: FolioTabMeta[] = [
-  { id: 'index', number: '01', label: 'INDEX', title: 'FOLIO 01 · INDEX', shortcut: '1' },
-  { id: 'works', number: '02', label: 'WORKS', title: 'FOLIO 02 · WORKS', shortcut: '2' },
-  { id: 'lab', number: '03', label: 'LAB', title: 'FOLIO 03 · LAB', shortcut: '3' },
-  { id: 'stats', number: '04', label: 'STATS', title: 'FOLIO 04 · STATS', shortcut: '4' },
-  { id: 'booking', number: '05', label: 'BOOKING', title: 'FOLIO 05 · BOOKING', shortcut: '5' },
-];
+export const STUDIO_PROFILE = {
+  name: 'Yusuf',
+  monographTitle: 'YUSUF — MONOGRAPH VOL. 01',
+  roleLine: 'UI/UX Designer · Creative Frontend Developer · Data Analyst (B.Stat)',
+  location: 'Palu, Central Sulawesi, Indonesia',
+  timezone: 'WITA (UTC+8)',
+  availability: 'Q2–Q4 2026',
+  email: 'yusufdarwis440@gmail.com',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/yusufdarwis' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/yusufdarwis' },
+    { label: 'Instagram', href: 'https://instagram.com/yusufdarwis' },
+  ],
+} as const;
 
-export const PROJECT_FILTERS: ProjectCategory[] = [
-  'ALL',
-  'INTERACTIVE WEB',
-  'UI/UX & 3D',
-  'DATA & AI',
-];
-
-export const CASE_STUDY_DOSSIERS: CaseStudyDossier[] = [
+export const CHAPTERS: ChapterMeta[] = [
   {
-    id: 'monolith-ai',
+    id: 'index',
+    code: 'CH. 01',
+    sectionId: 'act-index',
+    label: { en: 'INDEX', id: 'INDEKS' },
+  },
+  {
+    id: 'plates',
+    code: 'CH. 02',
+    sectionId: 'act-plates',
+    label: { en: 'SELECTED PLATES', id: 'KARYA TERPILIH' },
+  },
+  {
+    id: 'practice',
+    code: 'CH. 03',
+    sectionId: 'act-practice',
+    label: { en: 'PRACTICE', id: 'PRAKTIK' },
+  },
+  {
+    id: 'commission',
+    code: 'CH. 04',
+    sectionId: 'act-commission',
+    label: { en: 'COMMISSION', id: 'KOMISI' },
+  },
+];
+
+export const TOC_ITEMS: TocItem[] = [
+  {
     number: '01',
-    slug: 'monolith-ai',
-    title: 'MONOLITH.AI',
-    subtitle: 'B2B AI Configurator & Executive System',
-    category: 'DATA & AI',
-    projectType: 'TECHNICAL PROJECT',
-    year: '2026',
-    client: 'Monolith Systems · Singapore & Zurich',
-    role: 'Lead UI/UX Architect & Creative Frontend Engineer',
-    metaLine: 'EST. 2026 · B2B AI CONFIGURATOR · REACT & DATA ARCH',
-    summary:
-      'An executive-grade enterprise AI architecture configurator translating complex token budgets, latency SLAs, and inference topologies into a calm Swiss specification canvas.',
-    featured: true,
-    metrics: [
-      { value: '+41%', label: 'Proposal Velocity', context: 'Across 64 enterprise evaluations in Q1–Q2 2026' },
-      { value: '18 ms', label: 'Canvas Recompute', context: 'Deterministic cost-latency constraint solver' },
-      { value: '99.4%', label: 'Spec Accuracy', context: 'Validated against production billing ledgers' },
-    ],
-    stack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Data Architecture', 'Design Systems'],
-    liveUrl: 'https://monolith-spec.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/monolith-ai',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Replacing noisy SaaS dashboards with Swiss specification clarity.',
-        narrative:
-          'Enterprise buyers struggled to compare multi-model deployments inside dense tables. We restructured the entire workflow into a single-elevation architectural canvas with clear tabular figures, progressive disclosure, and restrained terracotta focus indicators.',
-        specifications: [
-          { label: 'Grid System', value: '12-column Swiss modular grid, 8px baseline' },
-          { label: 'Typographic Scale', value: 'Plus Jakarta Sans + JetBrains Mono tabular-nums' },
-          { label: 'Usability Testing', value: '14 CTO interviews across APAC & DACH' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'Zero-jank reactive topology solver with deterministic state.',
-        narrative:
-          'Built a pure TypeScript constraint graph that updates cost envelopes and throughput curves synchronously as parameters shift, paired with compositor-only Framer Motion transitions settling under 180ms.',
-        specifications: [
-          { label: 'State Architecture', value: 'Normalized immutable graph reducer' },
-          { label: 'Frame Budget', value: '60 fps locked during live slider scrubbing' },
-          { label: 'Export Pipeline', value: 'One-click architectural PDF & JSON spec' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'Statistical sensitivity modeling built directly into the UI.',
-        narrative:
-          'Applied Monte Carlo latency bounds (P50/P95/P99) and confidence intervals so technical directors evaluate realistic worst-case inference costs rather than naive averages.',
-        specifications: [
-          { label: 'Confidence Band', value: '95% bootstrapped SLA envelope' },
-          { label: 'Sales Cycle Delta', value: 'Reduced technical sign-off from 19 to 11 days' },
-          { label: 'Error Reduction', value: '-68% misconfigured deployment estimates' },
-        ],
-      },
-    ],
+    targetId: 'act-plates',
+    title: {
+      en: 'Selected Exhibition Plates',
+      id: 'Selected Exhibition Plates',
+    },
+    meta: {
+      en: '04 Case Studies',
+      id: '04 Studi Kasus',
+    },
+    previewTag: {
+      en: 'PLATES 01–04 · ARCHIVAL CATALOG',
+      id: 'PLATE 01–04 · KATALOG ARSIP',
+    },
+    previewHeadline: {
+      en: 'Monolith // 65, Monolith // BI, Kalawa Metallurgy & Brand Web',
+      id: 'Monolith // 65, Monolith // BI, Kalawa Metallurgy & Brand Web',
+    },
+    previewDetail: {
+      en: 'Interactive configurators, executive BI suites, industrial B2B architecture, and motion storytelling.',
+      id: 'Konfigurator interaktif, dashboard BI eksekutif, arsitektur B2B industrial, dan narasi gerak web.',
+    },
   },
   {
-    id: 'waroeng-kopi-sedap',
     number: '02',
-    slug: 'waroeng-kopi-sedap',
-    title: 'WAROENG KOPI SEDAP',
-    subtitle: 'Interactive WebGL 2D Navier-Stokes Fluid Smoke & GSAP',
-    category: 'INTERACTIVE WEB',
-    projectType: 'INTERACTIVE EXPERIENCE',
-    year: '2026',
-    client: 'Waroeng Kopi Sedap Roastery · Nusantara',
-    role: 'Creative Frontend Technologist & Shader Engineer',
-    metaLine: 'EST. 2026 · WEBGL FLUID SIMULATION · GLSL & GSAP',
-    summary:
-      'A sensory editorial web monograph for an artisanal Indonesian coffee house, featuring real-time 2D Navier-Stokes thermal aroma curl physics responding organically to pointer velocity.',
-    featured: true,
-    metrics: [
-      { value: '3m 42s', label: 'Average Dwell Time', context: 'Measured over 18,400 organic sessions' },
-      { value: '60 fps', label: 'Fluid Solver Rate', context: 'Adaptive half-float FBO ping-pong buffers' },
-      { value: '+58%', label: 'Tasting Reservations', context: 'First 90 days post-launch' },
-    ],
-    stack: ['WebGL', 'GLSL Shaders', 'GSAP', 'TypeScript', 'Editorial Typography'],
-    liveUrl: 'https://kopisedap.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/waroeng-kopi-fluid',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Warm archival print editorial meets tactile sensory choreography.',
-        narrative:
-          'Rather than heavy dark templates, we grounded the roastery brand in sunlit parchment paper, roasted espresso ink, and botanical roast notes structured like an heirloom tasting journal.',
-        specifications: [
-          { label: 'Palette', value: 'Parchment #F4F0E5, Roast Ink #1A1917, Terracotta #D95D24' },
-          { label: 'Pacing', value: '5 editorial chapters with scroll-linked pacing' },
-          { label: 'Accessibility', value: 'Automatic static print fallback for reduced motion' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'Custom 2D Navier-Stokes advection & vorticity confinement.',
-        narrative:
-          'Implemented velocity divergence projection, Jacobi pressure iteration, and thermal buoyancy entirely in WebGL fragment shaders, orchestrated cleanly with GSAP ScrollTrigger.',
-        specifications: [
-          { label: 'Simulation Grid', value: '256 × 256 adaptive velocity field' },
-          { label: 'Pressure Passes', value: '16 Jacobi iterations with soft dissipation' },
-          { label: 'Bundle Footprint', value: '34 KB gzipped core shader engine' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'Cohort telemetry proving emotional craft drives conversion.',
-        narrative:
-          'Conducted A/B funnel instrumentation comparing static menu pages against the interactive tasting monograph, confirming statistically significant uplift (p < 0.01) in booking completions.',
-        specifications: [
-          { label: 'Significance Test', value: 'Two-proportion z-test, p = 0.0042' },
-          { label: 'Bounce Reduction', value: '-37% mobile bounce rate across 4G connections' },
-          { label: 'Core Web Vitals', value: 'LCP 1.3s · CLS 0.00' },
-        ],
-      },
-    ],
+    targetId: 'act-practice',
+    title: {
+      en: 'Capabilities & Technical Stack',
+      id: 'Kapabilitas & Stack Teknis',
+    },
+    meta: {
+      en: 'UI/UX · Frontend · BI',
+      id: 'UI/UX · Frontend · BI',
+    },
+    previewTag: {
+      en: 'THREE DISCIPLINARY PILLARS',
+      id: 'TIGA PILAR DISIPLIN',
+    },
+    previewHeadline: {
+      en: 'Interface Design, 60fps Engineering & Applied Analytics',
+      id: 'Desain Antarmuka, Rekayasa 60fps & Analitik Terapan',
+    },
+    previewDetail: {
+      en: 'Next.js, React, TypeScript, Tailwind, GSAP, SQL, Python, and Drizzle unified under Swiss craft.',
+      id: 'Next.js, React, TypeScript, Tailwind, GSAP, SQL, Python, dan Drizzle dalam presisi Swiss.',
+    },
   },
   {
-    id: 'advan-workplus-air',
     number: '03',
-    slug: 'advan-workplus-air',
-    title: 'ADVAN WORKPLUS AIR',
-    subtitle: '3D Hardware Exploded View & Scroll Choreography',
-    category: 'UI/UX & 3D',
-    projectType: '3D PRODUCT LAUNCH',
-    year: '2025',
-    client: 'Advan Computing · Concept Flagship',
-    role: '3D Web Engineer & Interaction Designer',
-    metaLine: 'EST. 2025 · 3D EXPLODED HARDWARE · THREE.JS & REACT',
-    summary:
-      'An orthographic and perspective 3D hardware teardown showcase dissecting an ultrathin magnesium-alloy notebook layer by layer as the visitor scrolls through thermal and acoustic chapters.',
-    featured: false,
-    metrics: [
-      { value: '1.08 kg', label: 'Chassis Spec Highlight', context: 'Interactive layer-by-layer weight ledger' },
-      { value: '7 Layers', label: 'Exploded Assemblies', context: 'Draco-compressed PBR meshes under 4.2 MB' },
-      { value: '+74%', label: 'Spec Sheet Reads', context: 'Users inspecting thermal & I/O chapters' },
-    ],
-    stack: ['Three.js', 'React', 'TypeScript', 'GSAP', 'PBR Materials', 'Draco Mesh'],
-    liveUrl: 'https://workplus-air.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/advan-workplus-3d',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Dieter Rams industrial restraint applied to consumer hardware.',
-        narrative:
-          'Eliminated loud gaming tropes in favor of precision callout leader lines, architectural elevation markings, and calm aluminum tonal gradations.',
-        specifications: [
-          { label: 'Camera Grammar', value: 'Isometric 35.26° hero locking into planar elevations' },
-          { label: 'Callout Hierarchy', value: 'Single active component highlight per scroll chapter' },
-          { label: 'Lighting Rig', value: 'Soft studio key + warm rim reflection map' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'Keyframe-interpolated exploded chassis with lazy asset streaming.',
-        narrative:
-          'Built a deterministic timeline controller mapping normalized scroll depth [0..1] to quaternion rotations and Z-axis separation vectors without frame drops.',
-        specifications: [
-          { label: 'Geometry Budget', value: '62k triangles total after mesh quantization' },
-          { label: 'Shader Strategy', value: 'Anisotropic brushed-metal roughness maps' },
-          { label: 'Fallback Mode', value: 'High-res orthographic SVG diagram on low-end GPUs' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'Scroll-depth distribution modeling for content pacing.',
-        narrative:
-          'Analyzed survival curves of scroll depth across pilot cohorts to tune chapter lengths so 78% of visitors reached the final specification comparison table.',
-        specifications: [
-          { label: 'Completion Rate', value: '78% full-page scroll completion' },
-          { label: 'Interaction Rate', value: '63% toggled manual orbital inspection' },
-          { label: 'Asset Load Time', value: '1.8s median interactive readiness' },
-        ],
-      },
-    ],
+    targetId: 'act-profile',
+    title: {
+      en: 'Profile & Methodology',
+      id: 'Profil & Metodologi',
+    },
+    meta: {
+      en: 'Background & Process',
+      id: 'Latar Belakang & Proses',
+    },
+    previewTag: {
+      en: 'B.STAT · PALU, ID · GLOBAL REMOTE',
+      id: 'S.STAT · PALU, ID · GLOBAL REMOTE',
+    },
+    previewHeadline: {
+      en: 'Where statistical discipline meets editorial web craft.',
+      id: 'Pertemuan disiplin statistika dengan kriya web editorial.',
+    },
+    previewDetail: {
+      en: 'From problem framing and CRO instrumentation to deterministic production systems.',
+      id: 'Dari perumusan masalah dan instrumentasi CRO hingga sistem produksi yang deterministik.',
+    },
   },
   {
-    id: 'ccve-verification-engine',
     number: '04',
-    slug: 'ccve-verification-engine',
-    title: 'CCVE VERIFICATION ENGINE',
-    subtitle: 'Three-Layer Statistical Verification & Data BI (B.Stat)',
-    category: 'DATA & AI',
-    projectType: 'STATISTICAL ARCHITECTURE',
-    year: '2026',
-    client: 'BPJS Healthkathon 2026 · Finalist Architecture',
-    role: 'Statistician (B.Stat) & Lead Systems Architect',
-    metaLine: 'EST. 2026 · THREE-LAYER VERIFICATION · PYTHON & BI',
-    summary:
-      'A rigorous three-layer claims verification and anomaly scoring engine combining deterministic rule audits, multivariate statistical outlier detection, and interpretable executive BI.',
-    featured: false,
-    metrics: [
-      { value: '96.8%', label: 'Precision at Top-K', context: 'Validated on stratified synthetic audit cohorts' },
-      { value: '3 Layers', label: 'Audit Pipeline', context: 'Rule gate · Z-score/Mahalanobis · Explainable AI' },
-      { value: '0.42 s', label: 'Batch Scoring', context: 'Per 1,000 claim records in verification queue' },
-    ],
-    stack: ['Python', 'Applied Statistics', 'React', 'TypeScript', 'Data Visualization', 'AI Agents'],
-    liveUrl: 'https://ccve.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/ccve-verification',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Edward Tufte data density for clinical and financial auditors.',
-        narrative:
-          'Auditors need verifiable evidence trails, not opaque red warning banners. Every flagged claim renders its baseline distribution, observed deviation, and explicit audit rationale side by side.',
-        specifications: [
-          { label: 'Information Design', value: 'Small multiples & sparkline anomaly strips' },
-          { label: 'Color Semantics', value: 'Color + icon + explicit text status pairing' },
-          { label: 'Review Workflow', value: 'Keyboard-first triage queue for high-volume desks' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'Modular verification pipeline with audit-ready provenance logs.',
-        narrative:
-          'Decoupled statistical scoring kernels from the TypeScript executive workspace so auditors can inspect parameter thresholds and reproduce every risk calculation.',
-        specifications: [
-          { label: 'Layer 1', value: 'Deterministic schema & policy invariant checks' },
-          { label: 'Layer 2', value: 'Robust MAD & Mahalanobis multivariate distance' },
-          { label: 'Layer 3', value: 'Structured LLM narrative synthesis with citations' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'False-positive suppression grounded in formal hypothesis testing.',
-        narrative:
-          'Applied Benjamini-Hochberg false discovery rate (FDR) control across regional facility cohorts, slashing manual audit fatigue while preserving high recall on true anomalies.',
-        specifications: [
-          { label: 'FDR Control', value: 'Controlled at q = 0.05 across regional clusters' },
-          { label: 'Recall Lift', value: '+29% anomaly detection vs static threshold rules' },
-          { label: 'Recognition', value: 'Finalist · BPJS Healthkathon 2026' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'hyouka-visual-novel',
-    number: '05',
-    slug: 'hyouka-visual-novel',
-    title: 'HYOUKA VISUAL NOVEL',
-    subtitle: 'Interactive Anime Narrative Portfolio & Sound Design',
-    category: 'INTERACTIVE WEB',
-    projectType: 'NARRATIVE EXPERIMENT',
-    year: '2025',
-    client: 'Personal Monograph Study · Interactive Fiction',
-    role: 'Creative Developer, Dialogue Scripter & Sound Designer',
-    metaLine: 'EST. 2025 · INTERACTIVE NARRATIVE · REACT & WEB AUDIO',
-    summary:
-      'A contemplative branching visual-novel experience exploring golden-hour classroom lighting, layered parallax cinematography, and synthesized foley acoustics in the browser.',
-    featured: false,
-    metrics: [
-      { value: '14 Scenes', label: 'Branching Chapters', context: 'Deterministic dialogue state graph' },
-      { value: '100%', label: 'Procedural Foley', context: 'Native Web Audio page, chime & rain layers' },
-      { value: '4.9 / 5', label: 'Reader Rating', context: 'Community showcase feedback (310 readers)' },
-    ],
-    stack: ['React', 'Framer Motion', 'Web Audio API', 'TypeScript', 'Narrative UX'],
-    liveUrl: 'https://hyouka-study.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/hyouka-narrative',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Cinematic letterbox framing with unhurried literary typography.',
-        narrative:
-          'Designed an unobtrusive subtitle and choice overlay inspired by Japanese literary paperbacks, allowing sunlit atmospheric compositions to breathe without clutter.',
-        specifications: [
-          { label: 'Typography', value: 'Cormorant Garamond serif dialogue + mono chapter indices' },
-          { label: 'Reading Cadence', value: 'Adjustable typewriter tempo & instant skip mode' },
-          { label: 'Scene Rhythm', value: 'Warm late-afternoon amber to dusk twilight progression' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'JSON-driven dialogue state machine with zero-gap audio crossfades.',
-        narrative:
-          'Engineered an extensible narrative engine supporting branching flags, history backlog inspection, and Web Audio gain envelopes that prevent clicks between scene cuts.',
-        specifications: [
-          { label: 'State Persistence', value: 'Instant chapter bookmarking via local storage' },
-          { label: 'Audio Engine', value: 'Multi-bus Web Audio mixer with smooth ramps' },
-          { label: 'Keyboard Control', value: 'Full Space / Enter / Arrow navigation' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'Branch traversal analytics illuminating reader curiosity.',
-        narrative:
-          'Mapped Markov transition probabilities across dialogue choices to refine pacing bottlenecks and raise end-to-end narrative completion.',
-        specifications: [
-          { label: 'Completion Rate', value: '82% reached at least one primary ending' },
-          { label: 'Replay Rate', value: '39% explored alternate investigative branches' },
-          { label: 'Zero Audio Glitches', value: 'Tested across Chromium, Safari & Firefox' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'lunara-de-parfum',
-    number: '06',
-    slug: 'lunara-de-parfum',
-    title: 'LUNARA DE PARFUM',
-    subtitle: 'Luxury 3D WebGL Storytelling & Brand Atelier',
-    category: 'UI/UX & 3D',
-    projectType: 'LUXURY BRAND ATELIER',
-    year: '2025',
-    client: 'Maison Lunara · Concept Fragrance Atelier',
-    role: 'Art Director, UI/UX Designer & 3D Frontend Developer',
-    metaLine: 'EST. 2025 · 3D FRAGRANCE ATELIER · WEBGL & EDITORIAL',
-    summary:
-      'A tactile digital flagship for a botanical extrait de parfum house, pairing refractive glass flacon inspection with an interactive olfactory pyramid and bespoke gift monograph.',
-    featured: false,
-    metrics: [
-      { value: '3 Notes', label: 'Olfactory Architecture', context: 'Interactive top, heart & base accord matrix' },
-      { value: '+46%', label: 'Discovery Set Add', context: 'Prototype usability benchmark vs static PDP' },
-      { value: '0.00', label: 'Layout Shift', context: 'Strict aspect-ratio reservation across viewports' },
-    ],
-    stack: ['Three.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Brand Direction'],
-    liveUrl: 'https://lunara.yusuf.studio',
-    sourceUrl: 'https://github.com/yusuf-studio/lunara-parfum',
-    lenses: [
-      {
-        id: 'design',
-        roman: 'I',
-        label: 'DESIGN SYSTEM (UI/UX)',
-        headline: 'Kinfolk editorial calm translated to haute parfumerie.',
-        narrative:
-          'Stripped away aggressive e-commerce countdowns and popups, letting generous travertine whitespace, crisp Roman numerals, and tactile scent notes guide purchase confidence.',
-        specifications: [
-          { label: 'Proportion', value: 'Golden-ratio editorial spreads (1 : 1.618)' },
-          { label: 'Micro-Copy', value: 'Botanical provenance & concentration ledgers' },
-          { label: 'Checkout Flow', value: '3-step serene atelier bag with monogram engraving' },
-        ],
-      },
-      {
-        id: 'engineering',
-        roman: 'II',
-        label: 'ENGINEERING (CODE & MOTION)',
-        headline: 'Physical glass transmission shader with subtle ambient orbit.',
-        narrative:
-          'Balanced realistic IOR glass refraction and soft caustic highlights with aggressive LOD texture compression so mobile devices sustain smooth frame pacing.',
-        specifications: [
-          { label: 'Material System', value: 'MeshPhysicalMaterial with custom env-map baking' },
-          { label: 'Motion Curve', value: 'Weighted silk easing cubic-bezier(0.16, 1, 0.3, 1)' },
-          { label: 'Responsive Split', value: 'Desktop atelier stage + thumb-friendly mobile tray' },
-        ],
-      },
-      {
-        id: 'impact',
-        roman: 'III',
-        label: 'QUANTITATIVE IMPACT (B.STAT)',
-        headline: 'Conjoint preference study informing discovery-set pricing.',
-        narrative:
-          'Modeled scent-profile quiz responses using principal component clustering to recommend personalized 3-vial discovery kits with high perceived fit.',
-        specifications: [
-          { label: 'Quiz Completion', value: '89% of visitors finished the 4-question accord profile' },
-          { label: 'Fit Satisfaction', value: '91% rated recommended notes as accurate' },
-          { label: 'Avg. Time on Stage', value: '2m 54s inspecting bottle & notes' },
-        ],
-      },
-    ],
+    targetId: 'act-commission',
+    title: {
+      en: 'Commission Slip',
+      id: 'Lembar Komisi',
+    },
+    meta: {
+      en: 'Start a Project',
+      id: 'Mulai Proyek',
+    },
+    previewTag: {
+      en: 'Q2–Q4 2026 AVAILABILITY',
+      id: 'KETERSEDIAAN Q2–Q4 2026',
+    },
+    previewHeadline: {
+      en: 'Direct studio booking for B2B products & bespoke websites.',
+      id: 'Pemesanan studio langsung untuk produk B2B & situs khusus.',
+    },
+    previewDetail: {
+      en: 'Select scope, budget bracket, and receive an immediate archived reference number.',
+      id: 'Pilih cakupan, kisaran anggaran, dan terima nomor referensi arsip secara instan.',
+    },
   },
 ];
 
-export const CAPABILITY_PILLARS: CapabilityPillar[] = [
+export const EXHIBITION_PLATES: ExhibitionPlate[] = [
+  {
+    id: 'monolith-65',
+    plateNumber: 'PLATE 01',
+    title: 'MONOLITH // 65',
+    subtitle: {
+      en: 'D2C Custom Mechanical Keyboard & 7-Layer Configurator',
+      id: 'Keyboard Mekanikal Kustom D2C & Konfigurator 7-Lapisan',
+    },
+    year: '2026',
+    client: 'Monolith Hardware Lab · Direct-to-Consumer',
+    role: {
+      en: 'UI/UX Architect, Interactive SVG Engineer & Web Audio Designer',
+      id: 'Arsitek UI/UX, Engineer SVG Interaktif & Desainer Web Audio',
+    },
+    metrics: ['60FPS SVG ENGINE', 'WEB AUDIO SYNTH', '+34% AOV LIFT'],
+    summary: {
+      en: 'A tactile D2C flagship pairing a 7-layer exploded mechanical keyboard configurator with real-time acoustic switch synthesis and transparent BOM pricing.',
+      id: 'Flagship D2C taktil yang memadukan konfigurator keyboard mekanikal 7-lapisan dengan sintesis akustik switch real-time dan transparansi harga komponen.',
+    },
+    stack: ['Next.js', 'TypeScript', 'SVG Engine', 'Web Audio API', 'Tailwind CSS', 'CRO'],
+    liveUrl: 'https://monolith65.yusuf.studio',
+    spread: {
+      problem: {
+        en: 'Custom mechanical keyboard buyers face steep configuration friction—confusing plate materials, mount tolerances, and acoustic tradeoffs caused 62% cart abandonment on legacy multi-step forms.',
+        id: 'Pembeli keyboard mekanikal kustom sering terhambat kompleksitas material plate, gasket mount, dan karakter akustik sehingga memicu 62% pembatalan keranjang pada formulir lama.',
+      },
+      architecture: {
+        en: 'Engineered a pure-vector 7-layer exploded schematic running at 60fps alongside a procedural Web Audio API switch synthesizer (tactile, linear, silent) and live bill-of-materials pricing.',
+        id: 'Merancang skematik 7-lapisan berbasis vektor murni 60fps disertai synthesizer akustik Web Audio API (tactile, linear, silent) serta kalkulasi harga komponen secara langsung.',
+      },
+      outcome: {
+        en: 'Configuration completion rose sharply while premium brass-weight and acoustic-foam upgrades lifted average order value by +34% across launch cohorts.',
+        id: 'Penyelesaian konfigurasi meningkat tajam sementara opsi upgrade brass weight dan poron foam menaikkan nilai pesanan rata-rata (AOV) sebesar +34%.',
+      },
+      kpis: [
+        { value: '+34%', label: { en: 'Average Order Value Lift', id: 'Kenaikan Nilai Pesanan (AOV)' } },
+        { value: '60 fps', label: { en: '7-Layer Vector Engine', id: 'Mesin Vektor 7-Lapisan' } },
+        { value: '0.8s', label: { en: 'First Interactive Render', id: 'Waktu Render Interaktif' } },
+      ],
+    },
+  },
+  {
+    id: 'monolith-bi',
+    plateNumber: 'PLATE 02',
+    title: 'MONOLITH // BI',
+    subtitle: {
+      en: 'Enterprise Revenue & Marketing Attribution Command Center',
+      id: 'Pusat Komando Pendapatan Enterprise & Atribusi Pemasaran',
+    },
+    year: '2026',
+    client: 'Monolith Commerce Intelligence · B2B SaaS',
+    role: {
+      en: 'Product Designer, Frontend Architect & BI Data Analyst',
+      id: 'Desainer Produk, Arsitek Frontend & Analis Data BI',
+    },
+    metrics: ['CROSS-FILTERING', 'WHAT-IF FORECASTER', '6 ENDPOINTS'],
+    summary: {
+      en: 'A Swiss light-mode executive BI command center unifying multi-touch attribution, CM1–CM3 contribution margin waterfalls, and scenario forecasting across 6 live data endpoints.',
+      id: 'Command center BI eksekutif bergaya Swiss light-mode yang menyatukan atribusi multi-kanal, waterfall margin kontribusi CM1–CM3, dan simulasi skenario pada 6 endpoint data.',
+    },
+    stack: ['Next.js', 'React', 'TypeScript', 'SQL', 'Drizzle', 'SVG Charts'],
+    liveUrl: 'https://monolith-bi.yusuf.studio',
+    spread: {
+      problem: {
+        en: 'Finance and growth teams operated from disconnected spreadsheets—ROAS metrics hid fulfillment erosion between CM1 gross margin and CM3 net contribution.',
+        id: 'Tim keuangan dan pertumbuhan bekerja di spreadsheet terpisah—angka ROAS menutupi erosi biaya logistik antara margin kotor CM1 hingga kontribusi bersih CM3.',
+      },
+      architecture: {
+        en: 'Architected 6 normalized SQL/Drizzle analytical endpoints powering synchronized cross-filtering, an interactive CM1–CM3 waterfall ledger, and an elasticity-calibrated what-if spend forecaster.',
+        id: 'Membangun 6 endpoint analitik SQL/Drizzle terstruktur yang menggerakkan cross-filtering sinkron, grafik waterfall CM1–CM3 interaktif, dan simulator proyeksi anggaran what-if.',
+      },
+      outcome: {
+        en: 'Cut weekly executive reporting prep from 14 hours to live self-serve inspection and identified 18% wasted paid-media spend within the first billing cycle.',
+        id: 'Memangkas persiapan laporan mingguan eksekutif dari 14 jam menjadi inspeksi real-time dan mendeteksi 18% pemborosan belanja iklan pada siklus pertama.',
+      },
+      kpis: [
+        { value: '6 APIs', label: { en: 'Normalized BI Endpoints', id: 'Endpoint BI Ternormalisasi' } },
+        { value: 'CM1–CM3', label: { en: 'Full Margin Waterfall', id: 'Waterfall Margin Lengkap' } },
+        { value: '-18%', label: { en: 'Wasted Ad Spend Flagged', id: 'Pemborosan Iklan Terdeteksi' } },
+      ],
+    },
+  },
+  {
+    id: 'kalawa-metallurgy',
+    plateNumber: 'PLATE 03',
+    title: 'KALAWA METALLURGY',
+    subtitle: {
+      en: 'Integrated Nickel Downstreaming & EV Battery Value Chain',
+      id: 'Hilirisasi Nikel Terintegrasi & Rantai Nilai Baterai EV',
+    },
+    year: '2025',
+    client: 'Kalawa Industrial Resources · Sulawesi & Global Offtake',
+    role: {
+      en: 'Lead UX Strategist & Industrial Frontend Engineer',
+      id: 'Lead UX Strategist & Engineer Frontend Industrial',
+    },
+    metrics: ['7-PAGE ARCHITECTURE', 'ESG TELEMETRY', 'B2B OFFTAKE RFQ'],
+    summary: {
+      en: 'An institutional 7-page industrial portal presenting HPAL/RKEF smelting telemetry, traceable ESG compliance disclosures, and structured B2B offtake RFQ workflows for global EV buyers.',
+      id: 'Portal industrial institusional 7 halaman yang menyajikan skematik proses HPAL/RKEF, telemetri kepatuhan ESG, dan alur RFQ offtake B2B bagi pembeli baterai EV global.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Data Visualization', 'B2B UX'],
+    liveUrl: 'https://kalawa.yusuf.studio',
+    spread: {
+      problem: {
+        en: 'International EV battery procurement officers needed verifiable metallurgical specifications, carbon-intensity disclosures, and structured contract intake—not generic corporate brochures.',
+        id: 'Tim pengadaan baterai EV internasional membutuhkan spesifikasi metalurgi terverifikasi, transparansi jejak karbon, dan alur kontrak terstruktur—bukan sekadar brosur korporat.',
+      },
+      architecture: {
+        en: 'Designed a 7-page institutional information architecture featuring interactive HPAL & RKEF process schematics, quarterly ESG emissions ledgers, and a validated B2B Offtake RFQ desk.',
+        id: 'Merancang arsitektur informasi institusional 7 halaman berisi skematik proses HPAL & RKEF interaktif, buku besar emisi ESG kuartalan, dan meja RFQ offtake B2B tervalidasi.',
+      },
+      outcome: {
+        en: 'Elevated institutional credibility with European and East Asian OEM delegates, doubling qualified technical RFQ submissions in the first quarter after deployment.',
+        id: 'Meningkatkan kredibilitas institusional di hadapan delegasi OEM Eropa dan Asia Timur, menggandakan pengajuan RFQ teknis berkualitas pada kuartal pertama.',
+      },
+      kpis: [
+        { value: '7 Pages', label: { en: 'Institutional Architecture', id: 'Arsitektur Institusional' } },
+        { value: '2.1×', label: { en: 'Qualified Offtake RFQs', id: 'RFQ Offtake Berkualitas' } },
+        { value: '100%', label: { en: 'Auditable ESG Disclosures', id: 'Transparansi Data ESG' } },
+      ],
+    },
+  },
+  {
+    id: 'waroeng-kopi-anime',
+    plateNumber: 'PLATE 04',
+    title: 'WAROENG KOPI SEDAP & ANIME STUDIO',
+    subtitle: {
+      en: 'Interactive Brand Storytelling & Motion Web',
+      id: 'Penceritaan Merek Interaktif & Web Berbasis Gerak',
+    },
+    year: '2025',
+    client: 'Nusantara Roastery & Interactive Narrative Studio',
+    role: {
+      en: 'Creative Developer, Motion Choreographer & Bilingual UX Designer',
+      id: 'Creative Developer, Koreografer Gerak & Desainer UX Dwibahasa',
+    },
+    metrics: ['CUSTOM SCROLL MOTION', 'BILINGUAL UX', '99 LIGHTHOUSE'],
+    summary: {
+      en: 'Dual flagship creative web productions uniting custom scroll-driven motion choreography, tactile atmospheric storytelling, and seamless EN/ID typography with near-perfect web performance.',
+      id: 'Dua produksi web kreatif unggulan yang memadukan koreografi gerak berbasis scroll, penceritaan atmosferik taktil, dan tipografi EN/ID mulus dengan performa web prima.',
+    },
+    stack: ['React', 'GSAP', 'Framer Motion', 'Tailwind CSS', 'Web Audio', 'i18n'],
+    liveUrl: 'https://storycraft.yusuf.studio',
+    spread: {
+      problem: {
+        en: 'Artisanal F&B and narrative brands often sacrifice loading speed and mobile legibility when attempting cinematic web experiences, causing high bounce rates on cellular connections.',
+        id: 'Merek F&B artisanal dan studio naratif kerap mengorbankan kecepatan muat dan keterbacaan mobile saat mengejar tampilan sinematik, sehingga memicu bounce rate tinggi.',
+      },
+      architecture: {
+        en: 'Built compositor-only scroll timelines, modular bilingual copy dictionaries, and crisp editorial layouts engineered to hold 99 Lighthouse performance scores across desktop and mobile.',
+        id: 'Membangun timeline scroll khusus compositor, kamus konten dwibahasa modular, dan tata letak editorial tajam yang mempertahankan skor Lighthouse 99 di desktop maupun mobile.',
+      },
+      outcome: {
+        en: 'Achieved 3m 42s average session dwell time and +58% reservation inquiries while cutting mobile bounce rates by 37% compared to previous static sites.',
+        id: 'Mencapai rata-rata durasi kunjungan 3 menit 42 detik dan kenaikan +58% reservasi sambil menekan bounce rate mobile sebesar 37% dibanding situs sebelumnya.',
+      },
+      kpis: [
+        { value: '99 / 100', label: { en: 'Lighthouse Performance', id: 'Performa Lighthouse' } },
+        { value: '3m 42s', label: { en: 'Average Session Dwell', id: 'Rata-Rata Durasi Kunjungan' } },
+        { value: '+58%', label: { en: 'Direct Inquiries Lift', id: 'Kenaikan Reservasi Langsung' } },
+      ],
+    },
+  },
+];
+
+export const CAPABILITY_COLUMNS: CapabilityColumn[] = [
   {
     number: '01',
-    title: 'UI/UX & Design Architecture',
-    subtitle: 'Editorial Systems · Design Tokens · Executive B2B Interfaces',
-    proficiency: 95,
-    tools: ['Figma', 'Swiss Grid Systems', 'Design Tokens', 'Prototyping', 'Information Architecture'],
-    note: 'Translating dense technical or commercial domains into calm, museum-grade digital publications.',
+    title: 'UI/UX & CRO Architecture',
+    subtitle: {
+      en: 'Editorial Systems · Conversion Engineering · Design Tokens',
+      id: 'Sistem Editorial · Rekayasa Konversi · Design Token',
+    },
+    description: {
+      en: 'Structuring complex SaaS, D2C configurators, and B2B industrial portals into calm, legible hierarchies calibrated to reduce friction and increase conversion.',
+      id: 'Menata SaaS kompleks, konfigurator D2C, dan portal B2B industrial menjadi hierarki yang tenang, tajam, dan terukur untuk menekan friksi serta menaikkan konversi.',
+    },
+    deliverables: {
+      en: [
+        'Information architecture & user-flow mapping',
+        'Swiss modular design systems & Figma tokens',
+        'Funnel diagnostics & CRO experimentation',
+      ],
+      id: [
+        'Arsitektur informasi & pemetaan alur pengguna',
+        'Sistem desain modular Swiss & token Figma',
+        'Diagnostik funnel & eksperimen CRO',
+      ],
+    },
   },
   {
     number: '02',
-    title: 'Creative Frontend & WebGL',
-    subtitle: 'Interactive Monographs · Shaders · Choreographed Motion',
-    proficiency: 93,
-    tools: ['React', 'Next.js', 'TypeScript', 'Three.js', 'GSAP', 'Framer Motion', 'Tailwind CSS'],
-    note: 'Engineering 60fps tactile interfaces with strict accessibility, clean state architecture, and zero jank.',
+    title: 'Creative Frontend Engineering',
+    subtitle: {
+      en: '60fps Interfaces · Motion Systems · Interactive SVG/Canvas',
+      id: 'Antarmuka 60fps · Sistem Gerak · SVG/Canvas Interaktif',
+    },
+    description: {
+      en: 'Building deterministic, type-safe web applications where typography, spring physics, and bespoke interactive schematics respond instantaneously across devices.',
+      id: 'Membangun aplikasi web deterministik dan type-safe di mana tipografi, fisika pegas, serta skematik interaktif merespons seketika di seluruh perangkat.',
+    },
+    deliverables: {
+      en: [
+        'Production Next.js, React & TypeScript architecture',
+        'GSAP & Framer Motion choreography (compositor-only)',
+        'Interactive configurators, Web Audio & 99+ Lighthouse',
+      ],
+      id: [
+        'Arsitektur produksi Next.js, React & TypeScript',
+        'Koreografi GSAP & Framer Motion khusus compositor',
+        'Konfigurator interaktif, Web Audio & Lighthouse 99+',
+      ],
+    },
   },
   {
     number: '03',
-    title: 'Applied Statistics & AI Systems (B.Stat)',
-    subtitle: 'Hypothesis Testing · Predictive Modeling · AI Orchestration',
-    proficiency: 91,
-    tools: ['Python', 'R', 'Statistical Inference', 'Data Visualization', 'AI Agents', 'RPA & BI'],
-    note: 'Grounding digital products in verifiable quantitative rigor, anomaly detection, and decision telemetry.',
+    title: 'Business Intelligence & Data Analytics',
+    subtitle: {
+      en: 'Applied Statistics (B.Stat) · Margin Modeling · Executive BI',
+      id: 'Statistika Terapan (S.Stat) · Pemodelan Margin · BI Eksekutif',
+    },
+    description: {
+      en: 'Turning raw operational and marketing tables into auditable attribution engines, contribution-margin waterfalls, and statistical forecasting workspaces.',
+      id: 'Mengolah tabel operasional dan pemasaran mentah menjadi mesin atribusi teraudit, waterfall margin kontribusi, serta ruang simulasi peramalan statistik.',
+    },
+    deliverables: {
+      en: [
+        'CM1–CM3 contribution margin & attribution modeling',
+        'Hypothesis testing, cohort analysis & anomaly detection',
+        'SQL, Python & Drizzle analytical pipelines',
+      ],
+      id: [
+        'Pemodelan margin kontribusi CM1–CM3 & atribusi',
+        'Uji hipotesis, analisis kohort & deteksi anomali',
+        'Pipeline analitik SQL, Python & Drizzle',
+      ],
+    },
   },
 ];
 
-export const CAREER_LEDGER: CareerEntry[] = [
+export const CORE_TECH_STACK = [
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Tailwind',
+  'GSAP',
+  'SQL',
+  'Python',
+  'Drizzle',
+] as const;
+
+export const PROFILE_MILESTONES = [
   {
     period: '2026',
-    role: 'AI Orchestrator & Finalist',
-    organization: 'BPJS Healthkathon 2026',
-    location: 'National · Indonesia',
-    highlights:
-      'Architected the three-layer CCVE statistical claims verification & explainable BI engine.',
-  },
-  {
-    period: '2024–2026',
-    role: 'Creative Frontend & WebGL Technologist',
-    organization: 'Independent Studio · International & B2B Commissions',
-    location: 'Palu, ID · Global Remote',
-    highlights:
-      'Delivering bespoke WebGL showcases, Swiss B2B configurators, and architectural design systems for startups & agencies.',
+    title: {
+      en: 'Independent Product Architect & Finalist, BPJS Healthkathon',
+      id: 'Arsitek Produk Independen & Finalis BPJS Healthkathon',
+    },
+    detail: {
+      en: 'Leading global B2B commissions spanning executive BI systems, interactive D2C configurators, and statistical verification engines.',
+      id: 'Memimpin komisi B2B global mencakup sistem BI eksekutif, konfigurator D2C interaktif, dan mesin verifikasi statistik.',
+    },
   },
   {
     period: '2023–2025',
-    role: 'RPA Automation & POS Systems Engineer',
-    organization: 'Enterprise & F&B Operations',
-    location: 'Indonesia',
-    highlights:
-      'Automated multi-outlet reconciliation pipelines, inventory forecasting, and resilient point-of-sale workflows.',
+    title: {
+      en: 'Creative Frontend Technologist & Automation Systems Engineer',
+      id: 'Creative Frontend Technologist & Engineer Sistem Otomasi',
+    },
+    detail: {
+      en: 'Engineered industrial portals, motion-led brand flagships, RPA pipelines, and point-of-sale data reconciliation tools.',
+      id: 'Merancang portal industrial, flagship merek berbasis gerak, pipeline RPA, dan sistem rekonsiliasi data POS.',
+    },
   },
   {
     period: '2020–2024',
-    role: 'B.Stat (Sarjana Terapan Statistika)',
-    organization: 'Universitas Tadulako',
-    location: 'Palu, Central Sulawesi',
-    highlights:
-      'Formal training in statistical inference, multivariate analysis, econometrics, and computational data modeling.',
+    title: {
+      en: 'B.Stat (Sarjana Terapan Statistika) — Universitas Tadulako',
+      id: 'S.Stat (Sarjana Terapan Statistika) — Universitas Tadulako',
+    },
+    detail: {
+      en: 'Rigorous foundation in statistical inference, econometrics, experimental design, and quantitative decision systems.',
+      id: 'Fondasi kuat dalam inferensi statistika, ekonometrika, desain eksperimen, dan sistem keputusan kuantitatif.',
+    },
   },
-];
-
-export const COMMISSION_SCOPES = [
-  'UI/UX DESIGN',
-  'CREATIVE WEB / WEBGL',
-  'DATA & AI SYSTEM',
-  'B2B RETAINER',
 ] as const;
 
-export type CommissionScope = (typeof COMMISSION_SCOPES)[number];
+export const COMMISSION_SERVICES = [
+  { id: 'uiux-cro', en: 'UI/UX & CRO Architecture', idLabel: 'Arsitektur UI/UX & CRO' },
+  { id: 'creative-web', en: 'Creative Frontend & Motion', idLabel: 'Creative Frontend & Gerak' },
+  { id: 'bi-analytics', en: 'BI Dashboard & Data Analytics', idLabel: 'Dashboard BI & Analitik Data' },
+  { id: 'full-product', en: 'End-to-End Digital Product', idLabel: 'Produk Digital End-to-End' },
+] as const;
+
+export const BUDGET_BRACKETS = [
+  '$3K – $7K',
+  '$7K – $15K',
+  '$15K – $30K',
+  'RETAINER / CUSTOM',
+] as const;
+
+export type CommissionServiceId = (typeof COMMISSION_SERVICES)[number]['id'];
+export type BudgetBracket = (typeof BUDGET_BRACKETS)[number];
