@@ -318,46 +318,6 @@ export function RunningHeader({
           })}
         </div>
       </nav>
-
-      {/* 4-Chapter Segmented Brass Reading Progress Rail (GPU-composited scaleX across all viewports) */}
-      <div
-        role="progressbar"
-        aria-label={
-          locale === 'en'
-            ? 'Monograph reading progress across four chapters'
-            : 'Progres membaca monograf melalui empat bab'
-        }
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percentInt}
-        aria-valuetext={`${currentChapter.code} · ${currentChapter.label[locale]} (${percentInt}%)`}
-        data-testid="reading-progress-bar"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 grid h-[3px] w-full grid-cols-4 gap-[3px] bg-transparent"
-      >
-        {CHAPTERS.map((ch, idx) => {
-          const seg = resolvedSegments[idx];
-          const clampedSeg = Math.max(0, Math.min(1, seg.progress));
-          const isActive = seg.status === 'active';
-          return (
-            <div
-              key={ch.id}
-              data-testid={`chapter-progress-${ch.id}`}
-              data-status={seg.status}
-              data-progress={clampedSeg.toFixed(2)}
-              className="relative h-full w-full overflow-hidden bg-[#1C1B19]/[0.08]"
-            >
-              <div
-                className={`h-full w-full origin-left bg-[#9A7B4F] transition-transform duration-150 ease-out ${
-                  isActive ? 'opacity-100' : 'opacity-75'
-                }`}
-                style={{
-                  transform: `scaleX(${clampedSeg})`,
-                }}
-              />
-            </div>
-          );
-        })}
-      </div>
     </header>
   );
 }

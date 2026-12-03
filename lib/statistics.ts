@@ -255,6 +255,8 @@ export function resolveSectionTarget(sectionId: string): ResolvedSectionTarget {
     case 'act-plates':
     case 'plates':
       return { chapterId: 'plates' };
+    case 'act-archive':
+      return { chapterId: 'plates', subAnchorId: 'act-archive' };
     case 'act-practice':
     case 'practice':
       return { chapterId: 'practice' };
@@ -266,6 +268,34 @@ export function resolveSectionTarget(sectionId: string): ResolvedSectionTarget {
     default:
       return { chapterId: 'index' };
   }
+}
+
+/**
+ * Selects the lightest preview video for fast catalog playback, prioritizing
+ * `*-clip-short.mp4` or `*-demo-short.mp4` clips over full-length recordings.
+ */
+export function selectPreferredPreviewVideo<
+  T extends { fileName: string; sizeMB?: number },
+>(videos: readonly T[]): T | null {
+  if (videos.length === 0) return null;
+  const shortClip = videos.find((v) =>
+    /(-clip-short|-demo-short)\.mp4$/i.test(v.fileName)
+  );
+  if (shortClip) return shortClip;
+  return [...videos].sort(
+    (a, b) => (a.sizeMB ?? Number.POSITIVE_INFINITY) - (b.sizeMB ?? Number.POSITIVE_INFINITY)
+  )[0];
+}
+
+/**
+ * Pure category filter for Flagship plates and Specialist archive entries.
+ */
+export function filterCatalogByCategory<T extends { category: string }>(
+  items: readonly T[],
+  category: string
+): T[] {
+  if (!category || category === 'all') return [...items];
+  return items.filter((item) => item.category === category);
 }
 
 /**
@@ -398,6 +428,71 @@ export function computeViewportPositionMetrics(
     percent,
     formattedPercent: `${String(percent).padStart(2, '0')}%`,
     chapterTicks,
+  };
+}
+
+export interface TopReadingIndicatorState {
+  overallRatio: number;
+  percent: number;
+  formattedPercent: string;
+  activeChapterIndex: number;
+  activeChapterProgress: number;
+  leadingTipPercent: number;
+  showLeadingTip: boolean;
+  segments: ChapterProgressSegment[];
+}
+
+/**
+ * Pure presentation model for the top-of-shell reading progress indicator.
+ * Normalizes overall monograph scroll depth, guarantees segment alignment with chapter order,
+ * and computes the exact horizontal leading-tip coordinate for the brass scroll marker.
+ */
+export function computeTopReadingIndicatorState(
+  activeChapter: ChapterId,
+  chapterOrder: readonly ChapterId[],
+  overallProgress: number,
+  segments: readonly ChapterProgressSegment[]
+): TopReadingIndicatorState {
+  const safeRatio = Number.isFinite(overallProgress)
+    ? Math.max(0, Math.min(1, overallProgress))
+    : 0;
+  const activeIdx = Math.max(0, chapterOrder.indexOf(activeChapter));
+
+  const resolvedSegments: ChapterProgressSegment[] = chapterOrder.map(
+    (id, idx) => {
+      const match = segments.find((seg) => seg.id === id);
+      if (match) {
+        return {
+          id,
+          progress: Number.isFinite(match.progress)
+            ? Math.max(0, Math.min(1, match.progress))
+            : 0,
+          status: match.status,
+        };
+      }
+      return {
+        id,
+        progress: idx < activeIdx ? 1 : 0,
+        status:
+          idx < activeIdx ? 'read' : idx === activeIdx ? 'active' : 'upcoming',
+      };
+    }
+  );
+
+  const activeSegment = resolvedSegments[activeIdx];
+  const activeChapterProgress = activeSegment ? activeSegment.progress : 0;
+  const percent = Math.round(safeRatio * 100);
+  const leadingTipPercent = Number((safeRatio * 100).toFixed(2));
+
+  return {
+    overallRatio: safeRatio,
+    percent,
+    formattedPercent: `${String(percent).padStart(2, '0')}%`,
+    activeChapterIndex: activeIdx,
+    activeChapterProgress,
+    leadingTipPercent,
+    showLeadingTip: safeRatio > 0.005 && safeRatio < 0.998,
+    segments: resolvedSegments,
   };
 }
 

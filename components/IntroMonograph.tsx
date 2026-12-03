@@ -3,12 +3,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { MEDIA_ASSETS } from '@/lib/monograph-data';
+import { MEDIA_ASSETS, type Locale } from '@/lib/monograph-data';
 import { evaluateVideoRevealPhase } from '@/lib/statistics';
 import { soundEngine } from '@/lib/sound-engine';
 
 interface IntroMonographProps {
   soundEnabled: boolean;
+  locale?: Locale;
+  autoOpenTrigger?: boolean;
+  onStartShowcase?: () => void;
   onRevealContent: () => void;
   onComplete: () => void;
 }
@@ -26,6 +29,9 @@ type IntroPhase = 'standby' | 'opening' | 'handoff' | 'dissolving';
  */
 export function IntroMonograph({
   soundEnabled,
+  locale = 'en',
+  autoOpenTrigger = false,
+  onStartShowcase,
   onRevealContent,
   onComplete,
 }: IntroMonographProps) {
@@ -168,6 +174,16 @@ export function IntroMonograph({
     }
   };
 
+  // Programmatic auto-open trigger for full Monograph Showcase Mode
+  useEffect(() => {
+    if (!autoOpenTrigger || phase !== 'standby') return;
+    const timer = window.setTimeout(() => {
+      handleOpenBook();
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoOpenTrigger, phase]);
+
   // Keyboard support during intro: Enter/Space/ArrowRight opens book; Esc skips opening animation to main view
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -282,6 +298,27 @@ export function IntroMonograph({
             [ CLICK BOOK TO OPEN ]
           </span>
         </button>
+
+        {/* Whisper-quiet Full Showcase Animation Trigger anchored cleanly along the lower desk margin */}
+        {onStartShowcase && !autoOpenTrigger && (
+          <button
+            type="button"
+            data-testid="intro-play-showcase-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (soundEnabled) {
+                soundEngine.unlock();
+              }
+              soundEngine.playMechanicalClick();
+              onStartShowcase();
+            }}
+            className="fixed bottom-7 left-1/2 -translate-x-1/2 border border-[#1C1B19]/30 bg-[#F5F2EA]/85 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#1C1B19] backdrop-blur-xs transition-colors duration-200 hover:border-[#9A7B4F] hover:bg-[#1C1B19] hover:text-[#F5F2EA] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#9A7B4F]"
+          >
+            {locale === 'en'
+              ? '▶ PLAY FULL SHOWCASE'
+              : '▶ PUTAR SHOWCASE LENGKAP'}
+          </button>
+        )}
       </motion.div>
 
       {/* Whisper-quiet Skip button visible ONLY while opening animation is in flight */}

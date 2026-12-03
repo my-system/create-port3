@@ -1,9 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { TOC_ITEMS, type Locale } from '@/lib/monograph-data';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import {
+  MEDIA_ASSETS,
+  STUDIO_PROFILE,
+  TOC_ITEMS,
+  type Locale,
+} from '@/lib/monograph-data';
 import { MarginNote } from './MarginNote';
 import { soundEngine } from '@/lib/sound-engine';
 
@@ -11,7 +17,9 @@ interface ActHeroProps {
   locale: Locale;
   marginNotesOn: boolean;
   revealed: boolean;
+  forcedHoveredIndex?: number | null;
   onJumpToSection: (sectionId: string) => void;
+  onOpenShowreel: () => void;
 }
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -20,10 +28,14 @@ export function ActHero({
   locale,
   marginNotesOn,
   revealed,
+  forcedHoveredIndex = null,
   onJumpToSection,
+  onOpenShowreel,
 }: ActHeroProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number>(0);
-  const activePreview = TOC_ITEMS[hoveredIndex] ?? TOC_ITEMS[0];
+  const resolvedHoverIndex =
+    forcedHoveredIndex !== null ? forcedHoveredIndex : hoveredIndex;
+  const activePreview = TOC_ITEMS[resolvedHoverIndex] ?? TOC_ITEMS[0];
 
   return (
     <section
@@ -41,7 +53,7 @@ export function ActHero({
               transition={{ duration: 0.42, delay: 0.04, ease: EASE_OUT_EXPO }}
               className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A7B4F]"
             >
-              PORTFOLIO ARCHIVE · EDITION 2026
+              CURATED PORTFOLIO MONOGRAPH · 18 WORKS · 2026
             </motion.p>
 
             <h1
@@ -58,7 +70,7 @@ export function ActHero({
                 transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT_EXPO }}
                 className="block"
               >
-                Yusuf —
+                Yusuf, S.Stat —
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 14 }}
@@ -74,7 +86,7 @@ export function ActHero({
                 transition={{ duration: 0.48, delay: 0.2, ease: EASE_OUT_EXPO }}
                 className="block"
               >
-                UI/UX &amp; Data Analyst.
+                UI/UX &amp; Full-Stack.
               </motion.span>
             </h1>
 
@@ -82,19 +94,19 @@ export function ActHero({
               initial={{ opacity: 0, y: 12 }}
               animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ duration: 0.46, delay: 0.26, ease: EASE_OUT_EXPO }}
-              className="mt-7 max-w-[46ch] font-sans text-[16px] leading-[1.65] text-[#5C5852]"
+              className="mt-7 max-w-[48ch] font-sans text-[16px] leading-[1.65] text-[#5C5852]"
             >
               {locale === 'en'
-                ? 'Designing high-precision digital products—uniting interface architecture, 60fps frontend engineering, and evidence-based business analytics.'
-                : 'Merancang produk digital berpresisi tinggi—menggabungkan arsitektur antarmuka, rekayasa frontend 60fps, dan analitik bisnis berbasis bukti.'}
+                ? 'Crafting cinematic WebGL & 3D product experiences, full-stack SaaS & audit systems, and Python/AI video pipelines—grounded in applied statistical rigor.'
+                : 'Merancang website sinematik WebGL & 3D interaktif, sistem SaaS & audit full-stack, serta pipeline otomasi video AI—berlandaskan ketepatan statistika terapan.'}
             </motion.p>
 
-            {/* Primary & Secondary Clean Architectural CTAs */}
+            {/* Primary, Showreel & Commission Clean Architectural CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               transition={{ duration: 0.44, delay: 0.32, ease: EASE_OUT_EXPO }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
               <button
                 type="button"
@@ -102,14 +114,29 @@ export function ActHero({
                   soundEngine.playPaperRustle();
                   onJumpToSection('act-plates');
                 }}
-                className="inline-flex items-center gap-2.5 bg-[#1C1B19] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F2EA] transition-colors duration-200 hover:bg-[#9A7B4F] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#1C1B19] px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F5F2EA] transition-colors duration-200 hover:bg-[#9A7B4F] whitespace-nowrap cursor-pointer"
               >
                 <span>
                   {locale === 'en'
-                    ? 'Explore Selected Plates'
-                    : 'Jelajahi Exhibition Plates'}
+                    ? 'Explore 8 Flagships'
+                    : 'Lihat 8 Karya Utama'}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                data-testid="hero-showreel-button"
+                onClick={() => {
+                  soundEngine.playMechanicalClick();
+                  onOpenShowreel();
+                }}
+                className="inline-flex items-center gap-2 border border-[#1C1B19] px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#1C1B19] transition-colors duration-200 hover:border-[#9A7B4F] hover:text-[#9A7B4F] whitespace-nowrap cursor-pointer"
+              >
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {locale === 'en' ? '30s Showreel' : 'Showreel 30s'}
+                </span>
               </button>
 
               <button
@@ -118,27 +145,56 @@ export function ActHero({
                   soundEngine.playMechanicalClick();
                   onJumpToSection('act-commission');
                 }}
-                className="inline-flex items-center gap-2 border border-[#1C1B19] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1C1B19] transition-colors duration-200 hover:border-[#9A7B4F] hover:text-[#9A7B4F] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 border-b border-[#9A7B4F] px-1 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#9A7B4F] transition-colors duration-200 hover:border-[#1C1B19] hover:text-[#1C1B19] whitespace-nowrap cursor-pointer"
               >
                 <span>
-                  {locale === 'en' ? 'Commission Inquiry' : 'Ajukan Komisi'}
+                  {locale === 'en' ? 'Commission' : 'Komisi'}
                 </span>
               </button>
             </motion.div>
           </div>
 
-          {/* Quiet Archival Metadata Strip */}
+          {/* Author Studio Portrait Lockup & Archival Metadata Strip */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={revealed ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.48, delay: 0.38, ease: EASE_OUT_EXPO }}
-            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#1C1B19]/[0.12] pt-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5C5852]"
+            className="mt-11 flex flex-col gap-4 border-t border-[#1C1B19]/[0.12] pt-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <span>PALU, INDONESIA · WITA (UTC+8)</span>
-            <span aria-hidden="true">·</span>
-            <span>B.STAT APPLIED STATISTICS</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-[#9A7B4F]">AVAILABLE Q2–Q4 2026</span>
+            <div className="flex items-center gap-3.5">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-[#1C1B19]/25 bg-[#EAE5D9]">
+                <Image
+                  src={MEDIA_ASSETS.avatarStudio}
+                  alt={STUDIO_PROFILE.name}
+                  fill
+                  sizes="48px"
+                  referrerPolicy="no-referrer"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C1B19]">
+                  {STUDIO_PROFILE.name}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.11em] text-[#5C5852]">
+                  PALU, INDONESIA · WITA (UTC+8)
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C5852]">
+              <a
+                href={STUDIO_PROFILE.githubProfile}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[#1C1B19] transition-colors hover:text-[#9A7B4F]"
+              >
+                <span>GITHUB/MY-SYSTEM</span>
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <span aria-hidden="true">·</span>
+              <span className="text-[#9A7B4F]">AVAILABLE {STUDIO_PROFILE.availability}</span>
+            </div>
           </motion.div>
         </div>
 
@@ -166,12 +222,14 @@ export function ActHero({
               className="divide-y divide-[#1C1B19]/[0.15] border-b border-[#1C1B19]/[0.15]"
             >
               {TOC_ITEMS.map((item, idx) => {
-                const isHovered = hoveredIndex === idx;
+                const isHovered = resolvedHoverIndex === idx;
                 return (
                   <motion.li
                     key={item.number}
                     initial={{ opacity: 0, y: 10 }}
-                    animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                    animate={
+                      revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
+                    }
                     transition={{
                       duration: 0.42,
                       delay: 0.18 + idx * 0.05,
@@ -191,7 +249,11 @@ export function ActHero({
                       <div className="flex items-baseline gap-4 min-w-0">
                         <motion.span
                           animate={{ x: isHovered ? 6 : 0 }}
-                          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 420,
+                            damping: 28,
+                          }}
                           className="font-mono text-[12px] font-medium tabular-nums text-[#9A7B4F] shrink-0"
                         >
                           {item.number}

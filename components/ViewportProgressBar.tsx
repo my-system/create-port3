@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
+import { Play } from 'lucide-react';
 import { CHAPTERS, type ChapterId, type Locale } from '@/lib/monograph-data';
 import { computeViewportPositionMetrics } from '@/lib/statistics';
 import { soundEngine } from '@/lib/sound-engine';
@@ -11,7 +12,9 @@ interface ViewportProgressBarProps {
   activeChapter: ChapterId;
   readingProgress: number;
   locale: Locale;
+  showcaseActive?: boolean;
   onSelectChapter: (chapterId: ChapterId) => void;
+  onStartShowcase?: () => void;
 }
 
 const CHAPTER_ORDER: readonly ChapterId[] = CHAPTERS.map((ch) => ch.id);
@@ -26,7 +29,9 @@ export function ViewportProgressBar({
   activeChapter,
   readingProgress,
   locale,
+  showcaseActive = false,
   onSelectChapter,
+  onStartShowcase,
 }: ViewportProgressBarProps) {
   const metrics = computeViewportPositionMetrics(
     activeChapter,
@@ -150,22 +155,44 @@ export function ViewportProgressBar({
           })}
         </nav>
 
-        <div
-          data-testid="viewport-page-readout"
-          className="flex items-center gap-2 font-mono text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase tabular-nums text-[#5C5852] whitespace-nowrap shrink-0"
-        >
-          <span>{locale === 'en' ? 'PAGE' : 'HAL.'}</span>
-          <span className="font-semibold text-[#1C1B19]">
-            {metrics.formattedPage}
-          </span>
-          <span aria-hidden="true" className="opacity-35">
-            /
-          </span>
-          <span>{metrics.formattedTotal}</span>
-          <span aria-hidden="true" className="opacity-35">
-            ·
-          </span>
-          <span className="text-[#9A7B4F]">{metrics.formattedPercent}</span>
+        <div className="flex items-center gap-3 shrink-0">
+          {onStartShowcase && !showcaseActive && (
+            <button
+              type="button"
+              data-testid="viewport-play-showcase-button"
+              onClick={() => {
+                soundEngine.playMechanicalClick();
+                onStartShowcase();
+              }}
+              aria-label={
+                locale === 'en'
+                  ? 'Play full monograph showcase animation'
+                  : 'Putar animasi showcase monograf lengkap'
+              }
+              className="inline-flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase text-[#9A7B4F] transition-colors hover:text-[#1C1B19] whitespace-nowrap cursor-pointer focus-visible:outline-1 focus-visible:outline-[#9A7B4F]"
+            >
+              <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+              <span>{locale === 'en' ? 'SHOWCASE' : 'SHOWCASE'}</span>
+            </button>
+          )}
+
+          <div
+            data-testid="viewport-page-readout"
+            className="flex items-center gap-2 font-mono text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase tabular-nums text-[#5C5852] whitespace-nowrap shrink-0"
+          >
+            <span>{locale === 'en' ? 'PAGE' : 'HAL.'}</span>
+            <span className="font-semibold text-[#1C1B19]">
+              {metrics.formattedPage}
+            </span>
+            <span aria-hidden="true" className="opacity-35">
+              /
+            </span>
+            <span>{metrics.formattedTotal}</span>
+            <span aria-hidden="true" className="opacity-35">
+              ·
+            </span>
+            <span className="text-[#9A7B4F]">{metrics.formattedPercent}</span>
+          </div>
         </div>
       </div>
     </motion.aside>

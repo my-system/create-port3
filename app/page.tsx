@@ -9,11 +9,13 @@ interface PageProps {
 export default async function HomePage({ searchParams }: PageProps) {
   const params = await searchParams;
   const autostart = params.autostart === '1' || params.autostart === 'true';
+  const showcase = params.showcase === '1' || params.showcase === 'true';
   const locale: Locale = params.lang === 'id' ? 'id' : 'en';
 
   return (
     <MonographShell
-      initialAutostart={autostart}
+      initialAutostart={autostart && !showcase}
+      initialShowcase={showcase}
       initialLocale={locale}
     />
   );

@@ -1,0 +1,1553 @@
+{
+  "username": "my-system",
+  "profileUrl": "https://github.com/my-system",
+  "generatedAt": "2026-12-01T07:23:30.720Z",
+  "assetsRoot": "project-assets",
+  "stats": {
+    "totalCurated": 18,
+    "flagshipCount": 8,
+    "specialistCount": 10,
+    "excludedCount": 11,
+    "totalVideos": 19,
+    "totalImages": 36
+  },
+  "flagship": [
+    {
+      "tier": "flagship",
+      "repoName": "cofe-cinema",
+      "title": "Waroeng Kopi Sedap — Cinematic WebGL Cafe",
+      "tagline": "Pengalaman web kafe sinematik dengan simulasi fluida asap kopi WebGL, GSAP ScrollTrigger & Lenis.",
+      "whyShowcase": "Visual kelas agensi, animasi mulus, punya live demo Vercel & rekaman video 60 FPS.",
+      "category": "Cinematic & Interactive Web",
+      "summary": "Waroeng Kopi Sedap — Kedai Kopi & Ruang Cerita Sinematik.",
+      "features": [],
+      "language": "HTML",
+      "techStack": [
+        "HTML",
+        "Vite",
+        "GSAP",
+        "Lenis",
+        "Canvas/WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/cofe-cinema",
+      "liveUrl": "https://cofe-cinema.vercel.app",
+      "pushedAt": "2026-10-19T14:46:56Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/cofe-cinema",
+        "videos": [
+          {
+            "fileName": "waroeng-kopi-webgl-full.mp4",
+            "path": "project-assets/cofe-cinema/videos/waroeng-kopi-webgl-full.mp4",
+            "sizeMB": 10.05
+          },
+          {
+            "fileName": "waroeng-kopi-clip-short.mp4",
+            "path": "project-assets/cofe-cinema/videos/waroeng-kopi-clip-short.mp4",
+            "sizeMB": 5.02
+          }
+        ],
+        "images": [
+          {
+            "fileName": "waroeng-kopi-cover.jpg",
+            "path": "project-assets/cofe-cinema/images/waroeng-kopi-cover.jpg",
+            "sizeMB": 0.62
+          },
+          {
+            "fileName": "waroeng-kopi-showcase-1080p.png",
+            "path": "project-assets/cofe-cinema/images/waroeng-kopi-showcase-1080p.png",
+            "sizeMB": 1.61
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1gVEn3VOh3ng0XRDOzTNJ-jP_YQHT-cpB",
+        "folderUrl": "https://drive.google.com/drive/folders/1gVEn3VOh3ng0XRDOzTNJ-jP_YQHT-cpB",
+        "videos": [
+          {
+            "id": "17aKWs_1Q75APhhE1pEW-Yw4KXskAcrmt",
+            "name": "waroeng-kopi-webgl-full.mp4",
+            "viewUrl": "https://drive.google.com/file/d/17aKWs_1Q75APhhE1pEW-Yw4KXskAcrmt/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=17aKWs_1Q75APhhE1pEW-Yw4KXskAcrmt",
+            "sizeMB": 10.05,
+            "relativePath": "project-assets/cofe-cinema/videos/waroeng-kopi-webgl-full.mp4"
+          },
+          {
+            "id": "1LEx_CYtyGBUxOfwVe0jawoYj8-eGdTRU",
+            "name": "waroeng-kopi-clip-short.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1LEx_CYtyGBUxOfwVe0jawoYj8-eGdTRU/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1LEx_CYtyGBUxOfwVe0jawoYj8-eGdTRU",
+            "sizeMB": 5.02,
+            "relativePath": "project-assets/cofe-cinema/videos/waroeng-kopi-clip-short.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1xCiLmPu9HCgKexq2e2hSSMJAtpvrTHfR",
+            "name": "waroeng-kopi-cover.jpg",
+            "viewUrl": "https://drive.google.com/file/d/1xCiLmPu9HCgKexq2e2hSSMJAtpvrTHfR/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1xCiLmPu9HCgKexq2e2hSSMJAtpvrTHfR",
+            "sizeMB": 0.62,
+            "relativePath": "project-assets/cofe-cinema/images/waroeng-kopi-cover.jpg"
+          },
+          {
+            "id": "1FTKOKfZg3gnWzd65O-zP-7IlYt7JEG4w",
+            "name": "waroeng-kopi-showcase-1080p.png",
+            "viewUrl": "https://drive.google.com/file/d/1FTKOKfZg3gnWzd65O-zP-7IlYt7JEG4w/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1FTKOKfZg3gnWzd65O-zP-7IlYt7JEG4w",
+            "sizeMB": 1.61,
+            "relativePath": "project-assets/cofe-cinema/images/waroeng-kopi-showcase-1080p.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "zero-hour",
+      "title": "ZERO HOUR — Chrono Kinematics",
+      "tagline": "Perjalanan kinematik one-continuous-shot dari luar angkasa menuju mekanisme jam tangan presisi.",
+      "whyShowcase": "Konsep visual spektakuler, astrolabe SVG & partikel stardust, punya live demo & video 60 FPS.",
+      "category": "Cinematic & Interactive Web",
+      "summary": "Sebuah Perjalanan Kinematik Satu Detik Abadi — Dari Luar Angkasa Menuju Jantung Horologi Mekanik",
+      "features": [
+        "Animasi astrolabe gyroscopic interaktif berbasis SVG.",
+        "Efek partikel debu bintang emas dinamis (HTML5 Stardust Canvas).",
+        "Mode pilihan: Interactive Scroll Exploration atau Hands-Free Theater Autoplay.",
+        "Full HD 1080p pada 24.00 FPS.",
+        "Transisi xfade tanpa jeda (zero scale jump).",
+        "Decoding video terakselerasi perangkat keras dengan sistem antrean non-blocking seek queue."
+      ],
+      "language": "HTML",
+      "techStack": [
+        "HTML",
+        "Vite",
+        "Canvas/WebGL",
+        "FFmpeg"
+      ],
+      "githubUrl": "https://github.com/my-system/zero-hour",
+      "liveUrl": "https://zero-hour-three.vercel.app",
+      "pushedAt": "2026-10-23T13:13:21Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/zero-hour",
+        "videos": [
+          {
+            "fileName": "zero-hour-60fps-demo.mp4",
+            "path": "project-assets/zero-hour/videos/zero-hour-60fps-demo.mp4",
+            "sizeMB": 11.65
+          }
+        ],
+        "images": [
+          {
+            "fileName": "zero-hour-cover.jpg",
+            "path": "project-assets/zero-hour/images/zero-hour-cover.jpg",
+            "sizeMB": 2.67
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1qsnpXOad4AgU9IfOPB4PwwRB3CkexYRy",
+        "folderUrl": "https://drive.google.com/drive/folders/1qsnpXOad4AgU9IfOPB4PwwRB3CkexYRy",
+        "videos": [
+          {
+            "id": "18mphGtzHEvivfH9Of672SlcFRaFiKhIy",
+            "name": "zero-hour-60fps-demo.mp4",
+            "viewUrl": "https://drive.google.com/file/d/18mphGtzHEvivfH9Of672SlcFRaFiKhIy/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=18mphGtzHEvivfH9Of672SlcFRaFiKhIy",
+            "sizeMB": 11.65,
+            "relativePath": "project-assets/zero-hour/videos/zero-hour-60fps-demo.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1U74yDb9z8tQLBmbdnOoC-JyvWfdCxchS",
+            "name": "zero-hour-cover.jpg",
+            "viewUrl": "https://drive.google.com/file/d/1U74yDb9z8tQLBmbdnOoC-JyvWfdCxchS/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1U74yDb9z8tQLBmbdnOoC-JyvWfdCxchS",
+            "sizeMB": 2.67,
+            "relativePath": "project-assets/zero-hour/images/zero-hour-cover.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "moon-water",
+      "title": "LUNARA — Yusuf de Parfum (Luxury Scroll Film)",
+      "tagline": "Website komersial parfum mewah berbasis narasi gulir sinematik, living motion video & Web Audio prosedural.",
+      "whyShowcase": "Standar brand luxury, punya mode Tur Kisah otomatis, live demo & video animasi.",
+      "category": "E-Commerce & Product",
+      "summary": "Website komersial satu halaman (single page luxury showcase) berbasis narasi gulir (cinematic scroll storytelling) dengan transisi video hidup (living motion playback), efek kanvas partikel, tipografi editorial mewah, audio suasana prosedural, dan mode tur otomatis.",
+      "features": [
+        "Cukup klik dua kali pada file jalankanwebsite.bat. Server dan browser default akan terbuka otomatis.",
+        "Video V0a sampai V5 berputar hidup dan bertransisi mulus (cross-fade) seiring pengguna menggulir halaman, tanpa efek freeze.",
+        "Tombol TUR KISAH di header yang memutar perjalanan 7 bab secara otomatis layaknya film dengan kamera meluncur teratur dan HUD kontrol melayang.",
+        "Alunan ambient malam hening (C minor 9th chord) berbasis Web Audio API murni.",
+        "SFX tetesan air sintetis otomatis berbunyi saat botol menyentuh air (Bab 4).",
+        "Filter low-pass otomatis meredam suara saat menyelam ke dasar laut (Bab 5–6)."
+      ],
+      "language": "JavaScript",
+      "techStack": [
+        "JavaScript",
+        "GSAP",
+        "Lenis",
+        "Canvas/WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/moon-water",
+      "liveUrl": "https://moon-water.vercel.app",
+      "pushedAt": "2026-10-21T15:17:20Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/moon-water",
+        "videos": [
+          {
+            "fileName": "lunara-parfum-demo.mp4",
+            "path": "project-assets/moon-water/videos/lunara-parfum-demo.mp4",
+            "sizeMB": 5.31
+          }
+        ],
+        "images": [
+          {
+            "fileName": "lunara-parfum-cover.jpg",
+            "path": "project-assets/moon-water/images/lunara-parfum-cover.jpg",
+            "sizeMB": 0.08
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1jjg7GuTgj9UR1i4fdybGvslb3N38rwO3",
+        "folderUrl": "https://drive.google.com/drive/folders/1jjg7GuTgj9UR1i4fdybGvslb3N38rwO3",
+        "videos": [
+          {
+            "id": "1t3UKSRxyvjxc1PB7uuXS6BfPBtIVj3fE",
+            "name": "lunara-parfum-demo.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1t3UKSRxyvjxc1PB7uuXS6BfPBtIVj3fE/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1t3UKSRxyvjxc1PB7uuXS6BfPBtIVj3fE",
+            "sizeMB": 5.31,
+            "relativePath": "project-assets/moon-water/videos/lunara-parfum-demo.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1NQsNj6WnJY-WFW1ivVRRYQeTIyv3CeuJ",
+            "name": "lunara-parfum-cover.jpg",
+            "viewUrl": "https://drive.google.com/file/d/1NQsNj6WnJY-WFW1ivVRRYQeTIyv3CeuJ/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1NQsNj6WnJY-WFW1ivVRRYQeTIyv3CeuJ",
+            "sizeMB": 0.08,
+            "relativePath": "project-assets/moon-water/images/lunara-parfum-cover.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "produk-cinematic",
+      "title": "Advan Workplus Air — 3D Exploded Product Showcase",
+      "tagline": "Eksplorasi produk 3D interaktif dengan 20 komponen terpisah (Blender PBR + Three.js + GSAP).",
+      "whyShowcase": "Memperlihatkan kemampuan 3D WebGL & Blender Python prosedural, punya live demo & video 3D.",
+      "category": "E-Commerce & Product",
+      "summary": "Proyek ini menyediakan skrip prosedural Blender Python (bpy) untuk menghasilkan model 3D laptop Advan Workplus Air dengan 20 komponen terpisah berorientasi efek exploded view, pivot di pusat massa, material PBR individu, hierarki Empty parent, serta ekspor otomatis ke file glTF/GLB (laptopadvanworkplusair.glb).",
+      "features": [
+        "Dimensi Tertutup: 312 x 218 x 16 mm (31.2 x 21.8 x 1.6 cm).",
+        "Layar: 14.0 inci rasio 16:10 (active panel ~29.4 x 18.4 cm).",
+        "Skala: 1 unit Blender = 1 cm.",
+        "Bodi: Ramping (ultra-slim), sudut membulat (filleted corners), warna silver/space grey, material brushed aluminum alloy.",
+        "Pusat Massa (Origin): Setiap objek memiliki titik pivot (origin) tepat di pusat geometrinya (ORIGINGEOMETRY), sehingga dapat berotasi dan bergerak secara alami.",
+        "Budget Poligon: ~25.000 – 35.000 segitiga (well below target 150k tris), shading smooth dengan auto smooth normals."
+      ],
+      "language": "HTML",
+      "techStack": [
+        "HTML",
+        "Three.js",
+        "GSAP",
+        "Canvas/WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/produk-cinematic",
+      "liveUrl": "https://produk-cinematic.vercel.app",
+      "pushedAt": "2026-10-19T02:44:29Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/produk-cinematic",
+        "videos": [
+          {
+            "fileName": "advan-3d-exploded-full.mp4",
+            "path": "project-assets/produk-cinematic/videos/advan-3d-exploded-full.mp4",
+            "sizeMB": 3.65
+          },
+          {
+            "fileName": "advan-3d-clip-short.mp4",
+            "path": "project-assets/produk-cinematic/videos/advan-3d-clip-short.mp4",
+            "sizeMB": 1.8
+          }
+        ],
+        "images": [
+          {
+            "fileName": "advan-3d-cover.jpg",
+            "path": "project-assets/produk-cinematic/images/advan-3d-cover.jpg",
+            "sizeMB": 0.15
+          },
+          {
+            "fileName": "advan-3d-showcase-1080p.png",
+            "path": "project-assets/produk-cinematic/images/advan-3d-showcase-1080p.png",
+            "sizeMB": 0.56
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1dJTIbYzYMDZm2RBpUCnvT4x1P-Ld-zp2",
+        "folderUrl": "https://drive.google.com/drive/folders/1dJTIbYzYMDZm2RBpUCnvT4x1P-Ld-zp2",
+        "videos": [
+          {
+            "id": "1OZkiKqutHWqgwa4PgkEaOXSBU4j1dGfI",
+            "name": "advan-3d-exploded-full.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1OZkiKqutHWqgwa4PgkEaOXSBU4j1dGfI/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1OZkiKqutHWqgwa4PgkEaOXSBU4j1dGfI",
+            "sizeMB": 3.65,
+            "relativePath": "project-assets/produk-cinematic/videos/advan-3d-exploded-full.mp4"
+          },
+          {
+            "id": "1RIVvIpH101LakDvjEEtqoUMGZeokzKVn",
+            "name": "advan-3d-clip-short.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1RIVvIpH101LakDvjEEtqoUMGZeokzKVn/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1RIVvIpH101LakDvjEEtqoUMGZeokzKVn",
+            "sizeMB": 1.8,
+            "relativePath": "project-assets/produk-cinematic/videos/advan-3d-clip-short.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1pLDdgb1L7UP9tGMJbMCaCWiHCFLo4k_e",
+            "name": "advan-3d-cover.jpg",
+            "viewUrl": "https://drive.google.com/file/d/1pLDdgb1L7UP9tGMJbMCaCWiHCFLo4k_e/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1pLDdgb1L7UP9tGMJbMCaCWiHCFLo4k_e",
+            "sizeMB": 0.15,
+            "relativePath": "project-assets/produk-cinematic/images/advan-3d-cover.jpg"
+          },
+          {
+            "id": "1b1SsOYRcIFn0ShXFw5gCOVNo9-zOvHMN",
+            "name": "advan-3d-showcase-1080p.png",
+            "viewUrl": "https://drive.google.com/file/d/1b1SsOYRcIFn0ShXFw5gCOVNo9-zOvHMN/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1b1SsOYRcIFn0ShXFw5gCOVNo9-zOvHMN",
+            "sizeMB": 0.56,
+            "relativePath": "project-assets/produk-cinematic/images/advan-3d-showcase-1080p.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "system-audit-v3",
+      "title": "Sentinel Audit Platform (System Audit V3)",
+      "tagline": "Dashboard audit transaksi & deteksi anomali/risiko operasional berbasis Next.js, Prisma, dan Recharts.",
+      "whyShowcase": "Versi terbaru & paling matang dari seri Sentinel Audit (menggantikan v2), punya live demo.",
+      "category": "Web App & System",
+      "summary": "System Audit V3 adalah dashboard audit digital untuk membantu tim memantau transaksi, mendeteksi anomali, mengelola alert, dan membaca risiko operasional dari satu pusat kontrol.",
+      "features": [
+        "Merancang struktur dashboard, navigasi, dan hierarchy informasi.",
+        "Membangun UI dashboard, transaksi, alert, investigasi, graph, laporan, dan settings.",
+        "Menghubungkan data flow dengan database, seed data, authentication, dan role-based access.",
+        "Menyusun tampilan visual dark dashboard agar cocok untuk workflow audit yang intensif.",
+        "Real-time audit dashboard dengan KPI transaksi, alert, fraud rate, dan system health.",
+        "Alert Center untuk memantau level risiko seperti critical, high, medium, dan low."
+      ],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Prisma",
+        "Zod",
+        "Lucide Icons",
+        "Recharts"
+      ],
+      "githubUrl": "https://github.com/my-system/system-audit-v3",
+      "liveUrl": "https://system-audit-v3.vercel.app",
+      "pushedAt": "2026-05-26T08:04:41Z",
+      "hasAnimationVideo": false,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/system-audit-v3",
+        "videos": [],
+        "images": [
+          {
+            "fileName": "sentinel-audit-showcase-1080p.png",
+            "path": "project-assets/system-audit-v3/images/sentinel-audit-showcase-1080p.png",
+            "sizeMB": 1.1
+          },
+          {
+            "fileName": "saas-dashboard-preview.png",
+            "path": "project-assets/system-audit-v3/images/saas-dashboard-preview.png",
+            "sizeMB": 0.14
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1niihJJOWeySoaotNV8rwvPKY6j0JgGXv",
+        "folderUrl": "https://drive.google.com/drive/folders/1niihJJOWeySoaotNV8rwvPKY6j0JgGXv",
+        "videos": [],
+        "images": [
+          {
+            "id": "1Dvr06Z4xB_nRFfnpRpaYD1EC5QAC62qJ",
+            "name": "sentinel-audit-showcase-1080p.png",
+            "viewUrl": "https://drive.google.com/file/d/1Dvr06Z4xB_nRFfnpRpaYD1EC5QAC62qJ/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1Dvr06Z4xB_nRFfnpRpaYD1EC5QAC62qJ",
+            "sizeMB": 1.1,
+            "relativePath": "project-assets/system-audit-v3/images/sentinel-audit-showcase-1080p.png"
+          },
+          {
+            "id": "1rSUX0XLOvET71gdT1KcpAidcpGM31KpB",
+            "name": "saas-dashboard-preview.png",
+            "viewUrl": "https://drive.google.com/file/d/1rSUX0XLOvET71gdT1KcpAidcpGM31KpB/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1rSUX0XLOvET71gdT1KcpAidcpGM31KpB",
+            "sizeMB": 0.14,
+            "relativePath": "project-assets/system-audit-v3/images/saas-dashboard-preview.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "company-hilirisasi",
+      "title": "Nusa Meridian — Company Profile Hilirisasi",
+      "tagline": "Website korporasi hilirisasi industri modern dengan Next.js, Motion, Zod & integrasi Gemini AI.",
+      "whyShowcase": "Tampilan korporasi profesional, punya live demo Vercel & video motion showcase khusus.",
+      "category": "Company Profile & Editorial",
+      "summary": "Repositori TypeScript (TypeScript, Next.js, React, Tailwind CSS, Motion, Zod, Lucide Icons, Gemini AI).",
+      "features": [],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Motion",
+        "Zod",
+        "Lucide Icons",
+        "Gemini AI"
+      ],
+      "githubUrl": "https://github.com/my-system/company-hilirisasi",
+      "liveUrl": "https://company-hilirisasi.vercel.app",
+      "pushedAt": "2026-11-29T15:41:19Z",
+      "hasAnimationVideo": true,
+      "hasImages": false,
+      "assets": {
+        "folder": "project-assets/company-hilirisasi",
+        "videos": [
+          {
+            "fileName": "nusa-meridian-motion-showcase.mp4",
+            "path": "project-assets/company-hilirisasi/videos/nusa-meridian-motion-showcase.mp4",
+            "sizeMB": 17.45
+          },
+          {
+            "fileName": "nusa-meridian-demo-short.mp4",
+            "path": "project-assets/company-hilirisasi/videos/nusa-meridian-demo-short.mp4",
+            "sizeMB": 4.1
+          }
+        ],
+        "images": []
+      },
+      "driveAssets": {
+        "folderId": "1NOv7qJswuH3SI0H2Xm0u3yh3muyL1jVD",
+        "folderUrl": "https://drive.google.com/drive/folders/1NOv7qJswuH3SI0H2Xm0u3yh3muyL1jVD",
+        "videos": [
+          {
+            "id": "1FJ6EiB0VktyGIMiLcj1ZUHQznP7zez76",
+            "name": "nusa-meridian-motion-showcase.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1FJ6EiB0VktyGIMiLcj1ZUHQznP7zez76/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1FJ6EiB0VktyGIMiLcj1ZUHQznP7zez76",
+            "sizeMB": 17.45,
+            "relativePath": "project-assets/company-hilirisasi/videos/nusa-meridian-motion-showcase.mp4"
+          },
+          {
+            "id": "1UyC8Bdt_opotYwqDC5jnaDBhYNgwUDDL",
+            "name": "nusa-meridian-demo-short.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1UyC8Bdt_opotYwqDC5jnaDBhYNgwUDDL/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1UyC8Bdt_opotYwqDC5jnaDBhYNgwUDDL",
+            "sizeMB": 4.1,
+            "relativePath": "project-assets/company-hilirisasi/videos/nusa-meridian-demo-short.mp4"
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "rebuildr",
+      "title": "REBUILDR AI — 60FPS Website Promo Video Engine",
+      "tagline": "Engine otomatis pengubah URL website live menjadi video promosi 60 FPS & reel via Chrome DevTools Protocol + FFmpeg.",
+      "whyShowcase": "Karya rekayasa AI & automation tingkat lanjut yang sangat impresif, punya video demo 60 FPS.",
+      "category": "Automation, Video & AI Tools",
+      "summary": "Turn any live website URL into a broadcast-quality 60FPS promotional video, mobile reel, and showcase in seconds. Powered by 8 synchronized AI cursor agents or autonomous Ghost Self-Building mode.",
+      "features": [
+        "💻 MacBook Pro 16:9 Landscape: Ideal for YouTube, landing page feature sections, and widescreen desktop presentations.",
+        "⬛ Square Studio Card (1:1): Optimized for Instagram Feed and square portfolio cards.",
+        "Captures uncompressed frames via Chrome DevTools Protocol (CDP) screencast streaming.",
+        "Real-time encoding into crisp 60FPS MP4 video and high-quality Lanczos-dithered GIF using system ffmpeg.",
+        "Built-in asynchronous queue to manage concurrent render jobs safely without crashing memory.",
+        "Windows (via winget):"
+      ],
+      "language": "JavaScript",
+      "techStack": [
+        "JavaScript",
+        "FFmpeg",
+        "WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/rebuildr",
+      "liveUrl": null,
+      "pushedAt": "2026-11-03T04:31:13Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/rebuildr",
+        "videos": [
+          {
+            "fileName": "rebuildr-ai-60fps-full.mp4",
+            "path": "project-assets/rebuildr/videos/rebuildr-ai-60fps-full.mp4",
+            "sizeMB": 14.78
+          },
+          {
+            "fileName": "rebuildr-ai-clip-short.mp4",
+            "path": "project-assets/rebuildr/videos/rebuildr-ai-clip-short.mp4",
+            "sizeMB": 1.5
+          }
+        ],
+        "images": [
+          {
+            "fileName": "rebuildr-ai-showcase-1080p.png",
+            "path": "project-assets/rebuildr/images/rebuildr-ai-showcase-1080p.png",
+            "sizeMB": 1.61
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1IsofLAn77LbhWMYbbOc5Br3gkM7Oo-xs",
+        "folderUrl": "https://drive.google.com/drive/folders/1IsofLAn77LbhWMYbbOc5Br3gkM7Oo-xs",
+        "videos": [
+          {
+            "id": "1c9Wbx8rrsiPOViF4ebN-wN5H7kLydcfa",
+            "name": "rebuildr-ai-60fps-full.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1c9Wbx8rrsiPOViF4ebN-wN5H7kLydcfa/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1c9Wbx8rrsiPOViF4ebN-wN5H7kLydcfa",
+            "sizeMB": 14.78,
+            "relativePath": "project-assets/rebuildr/videos/rebuildr-ai-60fps-full.mp4"
+          },
+          {
+            "id": "10qqQoBK1vKLezIBOE17AL4Dx5DI9EoF6",
+            "name": "rebuildr-ai-clip-short.mp4",
+            "viewUrl": "https://drive.google.com/file/d/10qqQoBK1vKLezIBOE17AL4Dx5DI9EoF6/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=10qqQoBK1vKLezIBOE17AL4Dx5DI9EoF6",
+            "sizeMB": 1.5,
+            "relativePath": "project-assets/rebuildr/videos/rebuildr-ai-clip-short.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "19TxiZ8kPvMlsNMhan5hyX1wZ4n72ZyLX",
+            "name": "rebuildr-ai-showcase-1080p.png",
+            "viewUrl": "https://drive.google.com/file/d/19TxiZ8kPvMlsNMhan5hyX1wZ4n72ZyLX/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=19TxiZ8kPvMlsNMhan5hyX1wZ4n72ZyLX",
+            "sizeMB": 1.61,
+            "relativePath": "project-assets/rebuildr/images/rebuildr-ai-showcase-1080p.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "flagship",
+      "repoName": "anime-style",
+      "title": "Interactive Visual Novel Portfolio (Hyouka Edition)",
+      "tagline": "Portofolio interaktif bergaya visual novel dengan eye-tracking kursor, efek tinta kaligrafi & RPG status.",
+      "whyShowcase": "Sangat unik dan berkarakter kuat, punya live demo, video animasi & 13 slide showcase.",
+      "category": "Portfolio & Showcase",
+      "summary": "Portofolio kreatif berbasis konsep Visual Novel, tatapan mata reaktif (eye tracking kursor), efek kuas kaligrafi tinta, dan sistem status RPG, mengacu pada Cetak Biru Portofolio Hyouka.",
+      "features": [
+        "Animasi lingkaran tinta berputar dengan persentase muatan.",
+        "Pilihan: [Masuk dengan Suara 🔊] dan [Masuk tanpa Suara 🔇] untuk memenuhi browser autoplay policy.",
+        "Tipografi tulisan tangan dinamis (Caveat & Outfit).",
+        "Tatapan mata karakter mengikuti pergerakan kursor mouse pengunjung secara halus menggunakan SVG clip-path overlay.",
+        "Gelembung dialog gaya visual novel dengan efek ketikan mesin tik dan sapaan waktu otomatis (Pagi, Siang, Sore, Malam, Larut Malam).",
+        "Widget emoji interaktif (❤️ 😂 🔥 😮 👏) dengan efek partikel melayang dan reaksi karakter."
+      ],
+      "language": "JavaScript",
+      "techStack": [
+        "JavaScript",
+        "Canvas/WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/anime-style",
+      "liveUrl": "https://anime-style-tau.vercel.app",
+      "pushedAt": "2026-10-30T03:49:20Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/anime-style",
+        "videos": [
+          {
+            "fileName": "anime-vn-portfolio-demo.mp4",
+            "path": "project-assets/anime-style/videos/anime-vn-portfolio-demo.mp4",
+            "sizeMB": 8.49
+          }
+        ],
+        "images": [
+          {
+            "fileName": "anime-vn-cover.png",
+            "path": "project-assets/anime-style/images/anime-vn-cover.png",
+            "sizeMB": 0.53
+          },
+          {
+            "fileName": "01-prolog-hero.png",
+            "path": "project-assets/anime-style/images/01-prolog-hero.png",
+            "sizeMB": 0.53
+          },
+          {
+            "fileName": "02-rpg-status-card.png",
+            "path": "project-assets/anime-style/images/02-rpg-status-card.png",
+            "sizeMB": 0.42
+          },
+          {
+            "fileName": "03-koleksi-proyek-3d.png",
+            "path": "project-assets/anime-style/images/03-koleksi-proyek-3d.png",
+            "sizeMB": 0.63
+          },
+          {
+            "fileName": "04-metro-timeline.png",
+            "path": "project-assets/anime-style/images/04-metro-timeline.png",
+            "sizeMB": 0.36
+          },
+          {
+            "fileName": "05-surat-ofuda.png",
+            "path": "project-assets/anime-style/images/05-surat-ofuda.png",
+            "sizeMB": 0.54
+          },
+          {
+            "fileName": "06-epilog-shinkansen.png",
+            "path": "project-assets/anime-style/images/06-epilog-shinkansen.png",
+            "sizeMB": 0.51
+          },
+          {
+            "fileName": "cover-fastwork-16x9.png",
+            "path": "project-assets/anime-style/images/cover-fastwork-16x9.png",
+            "sizeMB": 1.26
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1xa2Mi1EbIi-n2R7yYFFCETai9x0oOgDa",
+        "folderUrl": "https://drive.google.com/drive/folders/1xa2Mi1EbIi-n2R7yYFFCETai9x0oOgDa",
+        "videos": [
+          {
+            "id": "1t4pAMV3agcrAzc6cYk0k3Fk78n6NOZUe",
+            "name": "anime-vn-portfolio-demo.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1t4pAMV3agcrAzc6cYk0k3Fk78n6NOZUe/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1t4pAMV3agcrAzc6cYk0k3Fk78n6NOZUe",
+            "sizeMB": 8.49,
+            "relativePath": "project-assets/anime-style/videos/anime-vn-portfolio-demo.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1gtlmyRGQpE5MjGM-KvnTd9Nd0yR9xf6-",
+            "name": "anime-vn-cover.png",
+            "viewUrl": "https://drive.google.com/file/d/1gtlmyRGQpE5MjGM-KvnTd9Nd0yR9xf6-/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1gtlmyRGQpE5MjGM-KvnTd9Nd0yR9xf6-",
+            "sizeMB": 0.53,
+            "relativePath": "project-assets/anime-style/images/anime-vn-cover.png"
+          },
+          {
+            "id": "1-VtMIjqpIuhKM7t-7FgAwZvQ-DMNmz8c",
+            "name": "01-prolog-hero.png",
+            "viewUrl": "https://drive.google.com/file/d/1-VtMIjqpIuhKM7t-7FgAwZvQ-DMNmz8c/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1-VtMIjqpIuhKM7t-7FgAwZvQ-DMNmz8c",
+            "sizeMB": 0.53,
+            "relativePath": "project-assets/anime-style/images/01-prolog-hero.png"
+          },
+          {
+            "id": "100jl-DszJPSjrKylRWXlk8G90W0Gyvy5",
+            "name": "02-rpg-status-card.png",
+            "viewUrl": "https://drive.google.com/file/d/100jl-DszJPSjrKylRWXlk8G90W0Gyvy5/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=100jl-DszJPSjrKylRWXlk8G90W0Gyvy5",
+            "sizeMB": 0.42,
+            "relativePath": "project-assets/anime-style/images/02-rpg-status-card.png"
+          },
+          {
+            "id": "1lWVGczUkH_zmVaCyhPhcXsX2f1eA-lD5",
+            "name": "03-koleksi-proyek-3d.png",
+            "viewUrl": "https://drive.google.com/file/d/1lWVGczUkH_zmVaCyhPhcXsX2f1eA-lD5/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1lWVGczUkH_zmVaCyhPhcXsX2f1eA-lD5",
+            "sizeMB": 0.63,
+            "relativePath": "project-assets/anime-style/images/03-koleksi-proyek-3d.png"
+          },
+          {
+            "id": "172BEburrXahBs3LLcAYlvo3GEiISs1ry",
+            "name": "04-metro-timeline.png",
+            "viewUrl": "https://drive.google.com/file/d/172BEburrXahBs3LLcAYlvo3GEiISs1ry/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=172BEburrXahBs3LLcAYlvo3GEiISs1ry",
+            "sizeMB": 0.36,
+            "relativePath": "project-assets/anime-style/images/04-metro-timeline.png"
+          },
+          {
+            "id": "1fMAqRYzZvaqCtlIe_FHkEDl-2QejtJgW",
+            "name": "05-surat-ofuda.png",
+            "viewUrl": "https://drive.google.com/file/d/1fMAqRYzZvaqCtlIe_FHkEDl-2QejtJgW/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1fMAqRYzZvaqCtlIe_FHkEDl-2QejtJgW",
+            "sizeMB": 0.54,
+            "relativePath": "project-assets/anime-style/images/05-surat-ofuda.png"
+          },
+          {
+            "id": "1_F0YPorGS97ChFzYSTYimeE0QIWfC0yQ",
+            "name": "06-epilog-shinkansen.png",
+            "viewUrl": "https://drive.google.com/file/d/1_F0YPorGS97ChFzYSTYimeE0QIWfC0yQ/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1_F0YPorGS97ChFzYSTYimeE0QIWfC0yQ",
+            "sizeMB": 0.51,
+            "relativePath": "project-assets/anime-style/images/06-epilog-shinkansen.png"
+          },
+          {
+            "id": "15JSt0LHbF-JHgGlB9DywA926T1cEMVlq",
+            "name": "cover-fastwork-16x9.png",
+            "viewUrl": "https://drive.google.com/file/d/15JSt0LHbF-JHgGlB9DywA926T1cEMVlq/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=15JSt0LHbF-JHgGlB9DywA926T1cEMVlq",
+            "sizeMB": 1.26,
+            "relativePath": "project-assets/anime-style/images/cover-fastwork-16x9.png"
+          }
+        ]
+      }
+    }
+  ],
+  "specialist": [
+    {
+      "tier": "specialist",
+      "repoName": "Aspirasi-Sehat",
+      "title": "Aspirasi Sehat — Rumah Sehat BAZNAS Palu",
+      "tagline": "Sistem komplain, masukan & rating kepuasan pengunjung via QR Code dengan dashboard admin real-time.",
+      "whyShowcase": "Studi kasus klien/instansi nyata dengan stack modern (React, Supabase, Express, Gemini AI) & live demo.",
+      "category": "Web App & System",
+      "summary": "Sistem komplain, masukan, dan rating kepuasan pengunjung Rumah Sehat BAZNAS Palu via scan QR Code meja pendaftaran dilengkapi dashboard admin real-time.",
+      "features": [],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Motion",
+        "Supabase",
+        "Lucide Icons",
+        "Express",
+        "Gemini AI"
+      ],
+      "githubUrl": "https://github.com/my-system/Aspirasi-Sehat",
+      "liveUrl": "https://aspirasi-sehat.vercel.app",
+      "pushedAt": "2026-10-08T05:50:34Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "porto-pemula",
+      "title": "StatLab — Platform Analisis Data & Belajar Statistik",
+      "tagline": "Platform web analisis uji statistik tanpa coding lengkap dengan rumus KaTeX & interpretasi otomatis.",
+      "whyShowcase": "Sangat autentik menonjolkan keahlian S.Stat + Full-Stack Next.js, punya live demo.",
+      "category": "Web App & System",
+      "summary": "\"Dari data mentah ke kesimpulan, tanpa pusing.\" Platform web all-in-one untuk mahasiswa dan peneliti: menganalisis data statistik tanpa coding, belajar konsep dengan rumus KaTeX, panduan interpretasi otomatis berbahasa Indonesia untuk skripsi/laporan praktikum, dan asisten rekomendasi metode uji.",
+      "features": [
+        "One-Sample t-Test: Pengujian rata-rata sampel terhadap nilai standar/patokan acuan ($\\mu0$).",
+        "One-Way ANOVA: Perbandingan $\\ge 2$ kelompok perlakuan, tabel ANOVA standar akademik ($SS, df, MS, F, p, \\eta^2$), dan uji lanjut pasangan Tukey HSD Post-Hoc.",
+        "Keputusan uji statistik formal ($H0$ ditolak / gagal ditolak).",
+        "Penjelasan dengan bahasa awam yang mudah dipahami.",
+        "Template kalimat laporan akademik baku sesuai standar penulisan skripsi/jurnal ilmiah Indonesia, dilengkapi tombol 1-Klik Salin Teks Laporan.",
+        "Wizard 4 pertanyaan (tujuan penelitian, jumlah kelompok, subjek berpasangan/bebas, skala data, dan asumsi normalitas)."
+      ],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Lucide Icons",
+        "Recharts"
+      ],
+      "githubUrl": "https://github.com/my-system/porto-pemula",
+      "liveUrl": "https://porto-pemula.vercel.app",
+      "pushedAt": "2026-10-31T16:20:15Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "e-commerse",
+      "title": "E-Commerce Marketplace & Seller/Admin Dashboard",
+      "tagline": "Marketplace modern dengan katalog produk, cart flow, role-based dashboard admin & seller (Next.js + Prisma).",
+      "whyShowcase": "Full-stack e-commerce lengkap dengan live demo Vercel.",
+      "category": "E-Commerce & Product",
+      "summary": "E-Commerce System adalah platform marketplace modern dengan katalog produk responsif, cart flow, role-based dashboard, seller tools, dan admin management. Project ini dibuat sebagai studi kasus frontend commerce dan product management dashboard.",
+      "features": [
+        "Merancang UI marketplace, product grid, filter, cart, dan checkout path.",
+        "Membangun dashboard untuk admin dan seller.",
+        "Menyusun role-based authentication dan flow manajemen produk.",
+        "Menghubungkan database, seed data, API route, dan responsive frontend.",
+        "Marketplace responsive dengan search, category, price range, rating, dan sort.",
+        "Product cards dengan wishlist, rating, price, dan cart interaction."
+      ],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Prisma",
+        "Zod",
+        "Lucide Icons",
+        "Recharts",
+        "Chart.js"
+      ],
+      "githubUrl": "https://github.com/my-system/e-commerse",
+      "liveUrl": "https://e-commerse-omega.vercel.app",
+      "pushedAt": "2026-05-26T08:04:41Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "btn-housing-website",
+      "title": "Graha Asri Residence — Properti & KPR BTN",
+      "tagline": "Website properti multi-page untuk perumahan subsidi & simulasi KPR BTN (Next.js + Framer Motion).",
+      "whyShowcase": "Contoh nyata website properti komersial, punya live demo & screenshot.",
+      "category": "Web App & System",
+      "summary": "Website landing page dan multi-page untuk perumahan subsidi / KPR BTN.",
+      "features": [
+        "Next.js App Router",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Lucide React",
+        "/tipe-rumah"
+      ],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Lucide Icons"
+      ],
+      "githubUrl": "https://github.com/my-system/btn-housing-website",
+      "liveUrl": "https://btn-housing-website.vercel.app",
+      "pushedAt": "2026-09-15T04:35:12Z",
+      "hasAnimationVideo": false,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/btn-housing-website",
+        "videos": [],
+        "images": [
+          {
+            "fileName": "btn-housing-cover.png",
+            "path": "project-assets/btn-housing-website/images/btn-housing-cover.png",
+            "sizeMB": 0.9
+          },
+          {
+            "fileName": "btn-housing-showcase-1080p.png",
+            "path": "project-assets/btn-housing-website/images/btn-housing-showcase-1080p.png",
+            "sizeMB": 1.07
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1hR2tC0nNCOQMLEqyd836FAlb691VO5nh",
+        "folderUrl": "https://drive.google.com/drive/folders/1hR2tC0nNCOQMLEqyd836FAlb691VO5nh",
+        "videos": [],
+        "images": [
+          {
+            "id": "1_iHVJlc92psa8c5cQPrCrVFKXBPOR0yg",
+            "name": "btn-housing-cover.png",
+            "viewUrl": "https://drive.google.com/file/d/1_iHVJlc92psa8c5cQPrCrVFKXBPOR0yg/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1_iHVJlc92psa8c5cQPrCrVFKXBPOR0yg",
+            "sizeMB": 0.9,
+            "relativePath": "project-assets/btn-housing-website/images/btn-housing-cover.png"
+          },
+          {
+            "id": "1c8gs71YEwGQHkhIU4LLZ7d6bCULz-Spn",
+            "name": "btn-housing-showcase-1080p.png",
+            "viewUrl": "https://drive.google.com/file/d/1c8gs71YEwGQHkhIU4LLZ7d6bCULz-Spn/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1c8gs71YEwGQHkhIU4LLZ7d6bCULz-Spn",
+            "sizeMB": 1.07,
+            "relativePath": "project-assets/btn-housing-website/images/btn-housing-showcase-1080p.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "specialist",
+      "repoName": "Apotheca",
+      "title": "Apotheca — Apotek Sehat Bersama",
+      "tagline": "Katalog obat, cek ketersediaan, konsultasi apoteker & dashboard manajemen farmasi berbasis AI.",
+      "whyShowcase": "Aplikasi vertikal kesehatan yang rapi dan sudah live di Vercel.",
+      "category": "Web App & System",
+      "summary": "Website Resmi Apotek Sehat Bersama - Katalog Obat Lengkap, Cek Ketersediaan, Konsultasi Apoteker & Dashboard Manajemen Farmasi",
+      "features": [],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Motion",
+        "Lucide Icons",
+        "Express",
+        "Gemini AI"
+      ],
+      "githubUrl": "https://github.com/my-system/Apotheca",
+      "liveUrl": "https://apotheca-six.vercel.app",
+      "pushedAt": "2026-09-01T04:45:46Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "RECAP-STUDIO",
+      "title": "2026 Yearly Recap — Beat Sync Video Studio",
+      "tagline": "Aplikasi web pembuat video recap 9:16 tersinkronisasi beat musik dengan ekspor proyek CapCut/Premiere.",
+      "whyShowcase": "Tool kreatif unik berbasis Web Audio API + Canvas, punya live demo.",
+      "category": "Automation, Video & AI Tools",
+      "summary": "Aplikasi Web Interaktif mandiri (Single-File HTML5 + Web Audio API + HTML5 Canvas) untuk menghasilkan video template recap akhir tahun 2026 vertikal 9:16 (1080×1920 UHD) dengan sinkronisasi ketukan lagu (Stereo Love Balkan Accordion) dan ekspor langsung ke video maupun CapCut / Final Cut Pro / Premiere Pro.",
+      "features": [
+        "Klip 1 (Intro Hold): 00:00.00 – 00:07.60 (7.60s) dengan 4 frasa melodi staccato & jeda hening: \"2026\", \"RECAP\", \"GOLDEN\", \"MOMENT\".",
+        "Klip 2–73 (12 Bulan): Tiap bulan berdurasi ~1.8667s, terdiri dari 1 Klip Jangkar (~0.933s) + 5 Klip Kilat Beat Flash Cuts (~0.1867s).",
+        "Teks Bulan Progressive: Pengisian warna kuning bertahap 4 langkah (step-by-step yellow fill #FFD600 + glass translucent outline).",
+        "Tukar Posisi dengan Drag & Drop: Cukup tarik (drag) kartu foto/video ke slot lain untuk langsung menukar urutannya secara instan.",
+        "Drag & Drop File Langsung dari Windows Explorer: Drag foto/video dari desktop/folder langsung ke kartu klip manapun atau ke Video Player Canvas.",
+        "Batch Upload Sekaligus: Upload puluhan file foto/video sekaligus, sistem otomatis mendistribusikannya ke ke-73 klip."
+      ],
+      "language": "HTML",
+      "techStack": [
+        "HTML",
+        "Tailwind CSS",
+        "Canvas/WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/RECAP-STUDIO",
+      "liveUrl": "https://beatsync-nine.vercel.app",
+      "pushedAt": "2026-11-07T14:58:18Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "AutoSync-Video",
+      "title": "AutoSync Video — Automated Vertical Video & Karaoke AI",
+      "tagline": "Engine Python + FFmpeg + Groq Whisper untuk otomasi edit video vertikal 9:16 & takarir kinetik 1-klik.",
+      "whyShowcase": "Menunjukkan kekuatan Python automation & AI audio-video pipeline.",
+      "category": "Automation, Video & AI Tools",
+      "summary": "End-to-End Automated Vertical Video (9:16) & Voiceover Synchronization Engine Mengotomasi proses pascaproduksi video vertikal pendek (TikTok, Instagram Reels, YouTube Shorts) dalam 1 klik: deteksi jeda napas akustik, transkripsi per kata (Word-Level Timestamps), takarir kinetik CapCut menyala per kata, musik latar (BGM",
+      "features": [
+        "🎙️ Acoustic Breath Silence Detection (silencedetect):",
+        "Menganalisis gelombang audio voiceover narasi dan membagi adegan otomatis di titik hening terdalam (-35dB) tanpa memotong pengucapan kata.",
+        "⚡ Groq Whisper Large-v3 & Gemini Audio STT:",
+        "Transkripsi suara super cepat (0.5 detik) dengan ekstraksi stempel waktu presisi milidetik untuk setiap kata (wordtimestamps).",
+        "🔤 Kinetic Pop-Up Karaoke Subtitles (ffconcat Demuxer Stream):",
+        "Kotak takarir kontras tinggi (pure white #FFFFFF + 8-direction black outline pada latar navy gelap)."
+      ],
+      "language": "Python",
+      "techStack": [
+        "Python",
+        "FFmpeg"
+      ],
+      "githubUrl": "https://github.com/my-system/AutoSync-Video",
+      "liveUrl": null,
+      "pushedAt": "2026-11-06T17:55:11Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    },
+    {
+      "tier": "specialist",
+      "repoName": "layer-cut",
+      "title": "LayerCut AI — Full-Stack AI Image Layer Extractor",
+      "tagline": "Aplikasi pemisah layer gambar berbasis AI (Next.js + FastAPI + SAM-2 segmentation + ekspor ZIP).",
+      "whyShowcase": "Full-stack AI tool modern (TypeScript + Python FastAPI), punya gambar preview.",
+      "category": "Automation, Video & AI Tools",
+      "summary": "True AI image layer extractor built as a small full-stack MVP:",
+      "features": [
+        "apps/web: Next.js workspace UI for upload, progress, layer preview, and ZIP export.",
+        "apps/api: FastAPI backend with Replicate SAM-2 segmentation and local fallback segmentation."
+      ],
+      "language": "Python",
+      "techStack": [
+        "Python"
+      ],
+      "githubUrl": "https://github.com/my-system/layer-cut",
+      "liveUrl": null,
+      "pushedAt": "2026-06-07T05:08:14Z",
+      "hasAnimationVideo": false,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/layer-cut",
+        "videos": [],
+        "images": [
+          {
+            "fileName": "layer-cut-preview.jpg",
+            "path": "project-assets/layer-cut/images/layer-cut-preview.jpg",
+            "sizeMB": 0.73
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "1PI_tRxQGss0BYUAtxudtwVRMYCAv5MxI",
+        "folderUrl": "https://drive.google.com/drive/folders/1PI_tRxQGss0BYUAtxudtwVRMYCAv5MxI",
+        "videos": [],
+        "images": [
+          {
+            "id": "1VDVkmMsmE3Tae2LcMSWPCVNm1DYnLVef",
+            "name": "layer-cut-preview.jpg",
+            "viewUrl": "https://drive.google.com/file/d/1VDVkmMsmE3Tae2LcMSWPCVNm1DYnLVef/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1VDVkmMsmE3Tae2LcMSWPCVNm1DYnLVef",
+            "sizeMB": 0.73,
+            "relativePath": "project-assets/layer-cut/images/layer-cut-preview.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "specialist",
+      "repoName": "create-port2",
+      "title": "Cinema Director 35mm Portfolio",
+      "tagline": "Portofolio bertema sutradara film 35mm anamorphic dengan filmstrip interaktif, GSAP & Lenis.",
+      "whyShowcase": "Versi terbaik dari seri create-port (punya live demo & 14 screenshot showcase lengkap).",
+      "category": "Portfolio & Showcase",
+      "summary": "Repositori TypeScript (TypeScript, Next.js, React, Tailwind CSS, GSAP, Motion, Lenis, Lucide Icons, Gemini AI).",
+      "features": [],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "GSAP",
+        "Motion",
+        "Lenis",
+        "Lucide Icons",
+        "Gemini AI"
+      ],
+      "githubUrl": "https://github.com/my-system/create-port2",
+      "liveUrl": "https://create-port2.vercel.app",
+      "pushedAt": "2026-11-28T21:11:40Z",
+      "hasAnimationVideo": true,
+      "hasImages": true,
+      "assets": {
+        "folder": "project-assets/create-port2",
+        "videos": [
+          {
+            "fileName": "cinema-intro-enter.mp4",
+            "path": "project-assets/create-port2/videos/cinema-intro-enter.mp4",
+            "sizeMB": 3.61
+          },
+          {
+            "fileName": "cinema-intro-idle.mp4",
+            "path": "project-assets/create-port2/videos/cinema-intro-idle.mp4",
+            "sizeMB": 3.83
+          }
+        ],
+        "images": [
+          {
+            "fileName": "01-intro-35mm-lens.png",
+            "path": "project-assets/create-port2/images/01-intro-35mm-lens.png",
+            "sizeMB": 0.72
+          },
+          {
+            "fileName": "02-hero-stage-filmstrip.png",
+            "path": "project-assets/create-port2/images/02-hero-stage-filmstrip.png",
+            "sizeMB": 0.66
+          },
+          {
+            "fileName": "03-selected-works-01-02.png",
+            "path": "project-assets/create-port2/images/03-selected-works-01-02.png",
+            "sizeMB": 0.65
+          },
+          {
+            "fileName": "04-selected-works-03-04.png",
+            "path": "project-assets/create-port2/images/04-selected-works-03-04.png",
+            "sizeMB": 0.59
+          },
+          {
+            "fileName": "05-modal-dossier.png",
+            "path": "project-assets/create-port2/images/05-modal-dossier.png",
+            "sizeMB": 0.58
+          },
+          {
+            "fileName": "06-director-portrait.png",
+            "path": "project-assets/create-port2/images/06-director-portrait.png",
+            "sizeMB": 0.49
+          },
+          {
+            "fileName": "07-contact-clapperboard.png",
+            "path": "project-assets/create-port2/images/07-contact-clapperboard.png",
+            "sizeMB": 0.48
+          },
+          {
+            "fileName": "08-directors-cut-overlay.png",
+            "path": "project-assets/create-port2/images/08-directors-cut-overlay.png",
+            "sizeMB": 0.63
+          }
+        ]
+      },
+      "driveAssets": {
+        "folderId": "125-jMDWq5ovXAc3xmoC9iPkG3_b30ANo",
+        "folderUrl": "https://drive.google.com/drive/folders/125-jMDWq5ovXAc3xmoC9iPkG3_b30ANo",
+        "videos": [
+          {
+            "id": "1iLp3PUDtw0MDudjhXxWsAtwtxWGzJzVl",
+            "name": "cinema-intro-enter.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1iLp3PUDtw0MDudjhXxWsAtwtxWGzJzVl/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1iLp3PUDtw0MDudjhXxWsAtwtxWGzJzVl",
+            "sizeMB": 3.61,
+            "relativePath": "project-assets/create-port2/videos/cinema-intro-enter.mp4"
+          },
+          {
+            "id": "1o4rj5TpDqIUiRtMgjQkYbE-d87VmPv38",
+            "name": "cinema-intro-idle.mp4",
+            "viewUrl": "https://drive.google.com/file/d/1o4rj5TpDqIUiRtMgjQkYbE-d87VmPv38/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1o4rj5TpDqIUiRtMgjQkYbE-d87VmPv38",
+            "sizeMB": 3.83,
+            "relativePath": "project-assets/create-port2/videos/cinema-intro-idle.mp4"
+          }
+        ],
+        "images": [
+          {
+            "id": "1lLioy0yP-DNLddaGjEgl6ivzASTq9U2u",
+            "name": "01-intro-35mm-lens.png",
+            "viewUrl": "https://drive.google.com/file/d/1lLioy0yP-DNLddaGjEgl6ivzASTq9U2u/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1lLioy0yP-DNLddaGjEgl6ivzASTq9U2u",
+            "sizeMB": 0.72,
+            "relativePath": "project-assets/create-port2/images/01-intro-35mm-lens.png"
+          },
+          {
+            "id": "1AJYw1boUXKfInToB1RY7UxecFf9_0wcr",
+            "name": "02-hero-stage-filmstrip.png",
+            "viewUrl": "https://drive.google.com/file/d/1AJYw1boUXKfInToB1RY7UxecFf9_0wcr/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1AJYw1boUXKfInToB1RY7UxecFf9_0wcr",
+            "sizeMB": 0.66,
+            "relativePath": "project-assets/create-port2/images/02-hero-stage-filmstrip.png"
+          },
+          {
+            "id": "1o2tbyX8IfEkbQ5H222yIJDo1EfFR7c1w",
+            "name": "03-selected-works-01-02.png",
+            "viewUrl": "https://drive.google.com/file/d/1o2tbyX8IfEkbQ5H222yIJDo1EfFR7c1w/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1o2tbyX8IfEkbQ5H222yIJDo1EfFR7c1w",
+            "sizeMB": 0.65,
+            "relativePath": "project-assets/create-port2/images/03-selected-works-01-02.png"
+          },
+          {
+            "id": "1gmJ115ppI5aJf_1jPmdIEFBEHzlPCzCB",
+            "name": "04-selected-works-03-04.png",
+            "viewUrl": "https://drive.google.com/file/d/1gmJ115ppI5aJf_1jPmdIEFBEHzlPCzCB/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1gmJ115ppI5aJf_1jPmdIEFBEHzlPCzCB",
+            "sizeMB": 0.59,
+            "relativePath": "project-assets/create-port2/images/04-selected-works-03-04.png"
+          },
+          {
+            "id": "1npXPVMvG57CCUa2BV3YJMRC8P2bgHu7X",
+            "name": "05-modal-dossier.png",
+            "viewUrl": "https://drive.google.com/file/d/1npXPVMvG57CCUa2BV3YJMRC8P2bgHu7X/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1npXPVMvG57CCUa2BV3YJMRC8P2bgHu7X",
+            "sizeMB": 0.58,
+            "relativePath": "project-assets/create-port2/images/05-modal-dossier.png"
+          },
+          {
+            "id": "1mjiGIcQsmexijcXLyFAAaA8hcgxiCHUV",
+            "name": "06-director-portrait.png",
+            "viewUrl": "https://drive.google.com/file/d/1mjiGIcQsmexijcXLyFAAaA8hcgxiCHUV/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1mjiGIcQsmexijcXLyFAAaA8hcgxiCHUV",
+            "sizeMB": 0.49,
+            "relativePath": "project-assets/create-port2/images/06-director-portrait.png"
+          },
+          {
+            "id": "1Ki3YuE46IkAc_TvsjQUn1AksE9nVG2Xj",
+            "name": "07-contact-clapperboard.png",
+            "viewUrl": "https://drive.google.com/file/d/1Ki3YuE46IkAc_TvsjQUn1AksE9nVG2Xj/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=1Ki3YuE46IkAc_TvsjQUn1AksE9nVG2Xj",
+            "sizeMB": 0.48,
+            "relativePath": "project-assets/create-port2/images/07-contact-clapperboard.png"
+          },
+          {
+            "id": "15uAXboghBxFmtsKobavUXYQdiyHOTEfv",
+            "name": "08-directors-cut-overlay.png",
+            "viewUrl": "https://drive.google.com/file/d/15uAXboghBxFmtsKobavUXYQdiyHOTEfv/view",
+            "directUrl": "https://drive.google.com/uc?export=download&id=15uAXboghBxFmtsKobavUXYQdiyHOTEfv",
+            "sizeMB": 0.63,
+            "relativePath": "project-assets/create-port2/images/08-directors-cut-overlay.png"
+          }
+        ]
+      }
+    },
+    {
+      "tier": "specialist",
+      "repoName": "cinematic-real-estate",
+      "title": "AETHER — Cinematic Interactive Real Estate",
+      "tagline": "Eksplorasi properti mewah dengan 9 adegan sinematik, Drone HUD, toggle siang/malam & Three.js.",
+      "whyShowcase": "Arsitektur interaktif tingkat lanjut (Next.js + Three.js + GSAP + Lenis).",
+      "category": "Cinematic & Interactive Web",
+      "summary": "Not a website. A living cinematic digital world.",
+      "features": [
+        "9 cinematic scenes with lerp inertia scroll",
+        "Drone HUD (altitude, GPS, live status indicator)",
+        "Scene minimap + global progress bar",
+        "Weather badge with day/night toggle",
+        "Custom magnetic cursor with ring follower",
+        "Full-screen navigation menu"
+      ],
+      "language": "TypeScript",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Three.js",
+        "GSAP",
+        "Framer Motion",
+        "Lenis",
+        "WebGL"
+      ],
+      "githubUrl": "https://github.com/my-system/cinematic-real-estate",
+      "liveUrl": null,
+      "pushedAt": "2026-05-23T13:49:04Z",
+      "hasAnimationVideo": false,
+      "hasImages": false,
+      "assets": {
+        "folder": null,
+        "videos": [],
+        "images": []
+      },
+      "driveAssets": null
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "system-audit-v2",
+      "reason": "Versi lama — sudah digantikan oleh system-audit-v3 yang jauh lebih lengkap."
+    },
+    {
+      "repo": "create-prot2",
+      "reason": "Duplikat / typo nama repo dari create-port2."
+    },
+    {
+      "repo": "create-port3",
+      "reason": "Iterasi portfolio internal tanpa live demo & tanpa README."
+    },
+    {
+      "repo": "portfolio",
+      "reason": "Duplikat portfolio lama dengan README default Next.js (video 3D Gargantua tetap disimpan di folder aset)."
+    },
+    {
+      "repo": "portofolio",
+      "reason": "Duplikat portfolio lama tanpa live demo & README default Next.js."
+    },
+    {
+      "repo": "wa-bot",
+      "reason": "Repositori kosong (0 KB, belum ada kode)."
+    },
+    {
+      "repo": "dental-company",
+      "reason": "Belum memiliki live demo maupun deskripsi/README."
+    },
+    {
+      "repo": "website-company",
+      "reason": "Template company profile awal tanpa live demo (digantikan company-hilirisasi)."
+    },
+    {
+      "repo": "ewarkah",
+      "reason": "Branch backend Laravel dengan README default & tanpa live demo (arsip backend)."
+    },
+    {
+      "repo": "wedding-alam-dewi",
+      "reason": "Undangan pernikahan personal (simpan sebagai arsip, tampilkan hanya jika klien minta contoh undangan)."
+    },
+    {
+      "repo": "majalah-aktuaria-batara",
+      "reason": "Dokumen rancangan aktualisasi personal (arsip non-komersial)."
+    }
+  ],
+  "brandAndShowreel": {
+    "folder": "project-assets/_brand-and-showreel",
+    "videos": [
+      {
+        "fileName": "showreel-30s-editorial-sound.mp4",
+        "relativePath": "project-assets/_brand-and-showreel/videos/showreel-30s-editorial-sound.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\videos\\showreel-30s-editorial-sound.mp4",
+        "sizeMB": 8.46,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\cover\\fastwork_showreel_30s_editorial_sound.mp4"
+      },
+      {
+        "fileName": "cover-showreel-1080p.mp4",
+        "relativePath": "project-assets/_brand-and-showreel/videos/cover-showreel-1080p.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\videos\\cover-showreel-1080p.mp4",
+        "sizeMB": 9.22,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\cover\\cover_showreel_1920x1080.mp4"
+      },
+      {
+        "fileName": "about-yusuf-intro-1080p.mp4",
+        "relativePath": "project-assets/_brand-and-showreel/videos/about-yusuf-intro-1080p.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\videos\\about-yusuf-intro-1080p.mp4",
+        "sizeMB": 7.89,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\cover\\about_yusuf_intro_1920x1080.mp4"
+      }
+    ],
+    "images": [
+      {
+        "fileName": "cover-banner-1080p.png",
+        "relativePath": "project-assets/_brand-and-showreel/images/cover-banner-1080p.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\images\\cover-banner-1080p.png",
+        "sizeMB": 1.33,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\cover\\cover_banner_1920x1080.png"
+      },
+      {
+        "fileName": "avatar-yusuf-3d.png",
+        "relativePath": "project-assets/_brand-and-showreel/images/avatar-yusuf-3d.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\images\\avatar-yusuf-3d.png",
+        "sizeMB": 1.24,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\avatar\\avatar_yusuf_3d_char_1080x1080.png"
+      },
+      {
+        "fileName": "avatar-yusuf-studio.png",
+        "relativePath": "project-assets/_brand-and-showreel/images/avatar-yusuf-studio.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_brand-and-showreel\\images\\avatar-yusuf-studio.png",
+        "sizeMB": 0.48,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\avatar\\avatar_yusuf_studio_1080x1080.png"
+      }
+    ]
+  },
+  "bonusExtraAssets": {
+    "folder": "project-assets/_bonus-extra-projects",
+    "videos": [
+      {
+        "fileName": "gargantua-3d-portfolio-full.mp4",
+        "relativePath": "project-assets/_bonus-extra-projects/videos/gargantua-3d-portfolio-full.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\videos\\gargantua-3d-portfolio-full.mp4",
+        "sizeMB": 32.69,
+        "sourcePath": "D:\\VIBE CODING\\PORTFOLIO\\img\\projects\\cinematic-portfolio.mp4"
+      },
+      {
+        "fileName": "gargantua-3d-clip-short.mp4",
+        "relativePath": "project-assets/_bonus-extra-projects/videos/gargantua-3d-clip-short.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\videos\\gargantua-3d-clip-short.mp4",
+        "sizeMB": 11.97,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\portfolio\\01_portfolio_cinematic_3d_clip.mp4"
+      },
+      {
+        "fileName": "antariksa-space-gate-warp.mp4",
+        "relativePath": "project-assets/_bonus-extra-projects/videos/antariksa-space-gate-warp.mp4",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\videos\\antariksa-space-gate-warp.mp4",
+        "sizeMB": 12.41,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\05_BAHAN_VIDEO_ANIMASI\\01_klip_video\\02_antariksa_space_gate_warp.mp4"
+      }
+    ],
+    "images": [
+      {
+        "fileName": "gargantua-3d-cover.jpg",
+        "relativePath": "project-assets/_bonus-extra-projects/images/gargantua-3d-cover.jpg",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\images\\gargantua-3d-cover.jpg",
+        "sizeMB": 0.31,
+        "sourcePath": "D:\\VIBE CODING\\PORTFOLIO\\img\\projects\\cinematic-portfolio.jpg"
+      },
+      {
+        "fileName": "gargantua-3d-showcase-1080p.png",
+        "relativePath": "project-assets/_bonus-extra-projects/images/gargantua-3d-showcase-1080p.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\images\\gargantua-3d-showcase-1080p.png",
+        "sizeMB": 1.79,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\portfolio\\01_portfolio_3d_webgl_showcase_1920x1080.png"
+      },
+      {
+        "fileName": "ccve-healthkathon-cover.jpg",
+        "relativePath": "project-assets/_bonus-extra-projects/images/ccve-healthkathon-cover.jpg",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\images\\ccve-healthkathon-cover.jpg",
+        "sizeMB": 0.45,
+        "sourcePath": "D:\\VIBE CODING\\PORTFOLIO\\img\\projects\\ccve-healthkathon.jpg"
+      },
+      {
+        "fileName": "system-writer-pos-cover.png",
+        "relativePath": "project-assets/_bonus-extra-projects/images/system-writer-pos-cover.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\images\\system-writer-pos-cover.png",
+        "sizeMB": 0.09,
+        "sourcePath": "D:\\VIBE CODING\\PORTFOLIO\\img\\projects\\system-writer.png"
+      },
+      {
+        "fileName": "vowcraft-pos-showcase-1080p.png",
+        "relativePath": "project-assets/_bonus-extra-projects/images/vowcraft-pos-showcase-1080p.png",
+        "absolutePath": "D:\\VIBE CODING\\PORTFOLIO\\project-assets\\_bonus-extra-projects\\images\\vowcraft-pos-showcase-1080p.png",
+        "sizeMB": 0.87,
+        "sourcePath": "D:\\VIBE CODING\\FASTWORK\\04_ASSETS_UPLOAD\\portfolio\\05_portfolio_fullstack_vowcraft_pos_1920x1080.png"
+      }
+    ]
+  },
+  "googleDriveRoot": {
+    "folderId": "11lGLllpbxC-j5D1bkOFhwVAv6rd6LkFi",
+    "folderUrl": "https://drive.google.com/drive/folders/11lGLllpbxC-j5D1bkOFhwVAv6rd6LkFi",
+    "sharing": "Anyone with the link (Viewer)"
+  },
+  "brandAndShowreelDrive": {
+    "folderId": "1UM8lhoeAAsx4EmAM6zu2K1G_diOhQktE",
+    "folderUrl": "https://drive.google.com/drive/folders/1UM8lhoeAAsx4EmAM6zu2K1G_diOhQktE",
+    "videos": [
+      {
+        "id": "1AVeQP3VyytouCE2xLB8c_8NLhKoGActi",
+        "name": "showreel-30s-editorial-sound.mp4",
+        "viewUrl": "https://drive.google.com/file/d/1AVeQP3VyytouCE2xLB8c_8NLhKoGActi/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1AVeQP3VyytouCE2xLB8c_8NLhKoGActi",
+        "sizeMB": 8.46,
+        "relativePath": "project-assets/_brand-and-showreel/videos/showreel-30s-editorial-sound.mp4"
+      },
+      {
+        "id": "1aIks-9mGe9m1bMsq3Afoa4V8uve8fZ6_",
+        "name": "cover-showreel-1080p.mp4",
+        "viewUrl": "https://drive.google.com/file/d/1aIks-9mGe9m1bMsq3Afoa4V8uve8fZ6_/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1aIks-9mGe9m1bMsq3Afoa4V8uve8fZ6_",
+        "sizeMB": 9.22,
+        "relativePath": "project-assets/_brand-and-showreel/videos/cover-showreel-1080p.mp4"
+      },
+      {
+        "id": "15qMDyWFFJcP2YkW3DY9brK8QnzUXOWuC",
+        "name": "about-yusuf-intro-1080p.mp4",
+        "viewUrl": "https://drive.google.com/file/d/15qMDyWFFJcP2YkW3DY9brK8QnzUXOWuC/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=15qMDyWFFJcP2YkW3DY9brK8QnzUXOWuC",
+        "sizeMB": 7.89,
+        "relativePath": "project-assets/_brand-and-showreel/videos/about-yusuf-intro-1080p.mp4"
+      }
+    ],
+    "images": [
+      {
+        "id": "1TNtPrt7XLMeXRAKHCTnlem-BseUAXQhc",
+        "name": "cover-banner-1080p.png",
+        "viewUrl": "https://drive.google.com/file/d/1TNtPrt7XLMeXRAKHCTnlem-BseUAXQhc/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1TNtPrt7XLMeXRAKHCTnlem-BseUAXQhc",
+        "sizeMB": 1.33,
+        "relativePath": "project-assets/_brand-and-showreel/images/cover-banner-1080p.png"
+      },
+      {
+        "id": "1d4d2UwueBtUhGMwgUvZTE661UhYXcAD9",
+        "name": "avatar-yusuf-3d.png",
+        "viewUrl": "https://drive.google.com/file/d/1d4d2UwueBtUhGMwgUvZTE661UhYXcAD9/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1d4d2UwueBtUhGMwgUvZTE661UhYXcAD9",
+        "sizeMB": 1.24,
+        "relativePath": "project-assets/_brand-and-showreel/images/avatar-yusuf-3d.png"
+      },
+      {
+        "id": "1XVYL-kfA7Nk0RUEQvUZp71dtFEap1uYC",
+        "name": "avatar-yusuf-studio.png",
+        "viewUrl": "https://drive.google.com/file/d/1XVYL-kfA7Nk0RUEQvUZp71dtFEap1uYC/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1XVYL-kfA7Nk0RUEQvUZp71dtFEap1uYC",
+        "sizeMB": 0.48,
+        "relativePath": "project-assets/_brand-and-showreel/images/avatar-yusuf-studio.png"
+      }
+    ]
+  },
+  "bonusExtraDrive": {
+    "folderId": "1KBiSvN_RO6NcYxF4CA4q54hYaI-Se7Po",
+    "folderUrl": "https://drive.google.com/drive/folders/1KBiSvN_RO6NcYxF4CA4q54hYaI-Se7Po",
+    "videos": [
+      {
+        "id": "11jNuIJ8aXt1oLhecQiXjr7Mf8h6f-cF2",
+        "name": "gargantua-3d-portfolio-full.mp4",
+        "viewUrl": "https://drive.google.com/file/d/11jNuIJ8aXt1oLhecQiXjr7Mf8h6f-cF2/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=11jNuIJ8aXt1oLhecQiXjr7Mf8h6f-cF2",
+        "sizeMB": 32.69,
+        "relativePath": "project-assets/_bonus-extra-projects/videos/gargantua-3d-portfolio-full.mp4"
+      },
+      {
+        "id": "10WYnHwU6JTY2fvpifE-9rNxgULE2ShOb",
+        "name": "gargantua-3d-clip-short.mp4",
+        "viewUrl": "https://drive.google.com/file/d/10WYnHwU6JTY2fvpifE-9rNxgULE2ShOb/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=10WYnHwU6JTY2fvpifE-9rNxgULE2ShOb",
+        "sizeMB": 11.97,
+        "relativePath": "project-assets/_bonus-extra-projects/videos/gargantua-3d-clip-short.mp4"
+      },
+      {
+        "id": "1YcKq-PjrGSoDdv48AxxFDVo7oWGf9qI7",
+        "name": "antariksa-space-gate-warp.mp4",
+        "viewUrl": "https://drive.google.com/file/d/1YcKq-PjrGSoDdv48AxxFDVo7oWGf9qI7/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1YcKq-PjrGSoDdv48AxxFDVo7oWGf9qI7",
+        "sizeMB": 12.41,
+        "relativePath": "project-assets/_bonus-extra-projects/videos/antariksa-space-gate-warp.mp4"
+      }
+    ],
+    "images": [
+      {
+        "id": "19CRbeFviGGIwvWO9T3riNTwV9J3jXPW-",
+        "name": "gargantua-3d-cover.jpg",
+        "viewUrl": "https://drive.google.com/file/d/19CRbeFviGGIwvWO9T3riNTwV9J3jXPW-/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=19CRbeFviGGIwvWO9T3riNTwV9J3jXPW-",
+        "sizeMB": 0.31,
+        "relativePath": "project-assets/_bonus-extra-projects/images/gargantua-3d-cover.jpg"
+      },
+      {
+        "id": "1RsC2L0Qou0VZG9uIbt0qBF6mp8q3EB75",
+        "name": "gargantua-3d-showcase-1080p.png",
+        "viewUrl": "https://drive.google.com/file/d/1RsC2L0Qou0VZG9uIbt0qBF6mp8q3EB75/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1RsC2L0Qou0VZG9uIbt0qBF6mp8q3EB75",
+        "sizeMB": 1.79,
+        "relativePath": "project-assets/_bonus-extra-projects/images/gargantua-3d-showcase-1080p.png"
+      },
+      {
+        "id": "1aCR0ewksn29K707hOnthrtUZI14L3N9Q",
+        "name": "ccve-healthkathon-cover.jpg",
+        "viewUrl": "https://drive.google.com/file/d/1aCR0ewksn29K707hOnthrtUZI14L3N9Q/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1aCR0ewksn29K707hOnthrtUZI14L3N9Q",
+        "sizeMB": 0.45,
+        "relativePath": "project-assets/_bonus-extra-projects/images/ccve-healthkathon-cover.jpg"
+      },
+      {
+        "id": "1-DjCsHTNfriLVeouRwWvXxTqSu30k9Jf",
+        "name": "system-writer-pos-cover.png",
+        "viewUrl": "https://drive.google.com/file/d/1-DjCsHTNfriLVeouRwWvXxTqSu30k9Jf/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1-DjCsHTNfriLVeouRwWvXxTqSu30k9Jf",
+        "sizeMB": 0.09,
+        "relativePath": "project-assets/_bonus-extra-projects/images/system-writer-pos-cover.png"
+      },
+      {
+        "id": "1Sgm-058eUJVuNPbmObiu0zUoupCmeAdA",
+        "name": "vowcraft-pos-showcase-1080p.png",
+        "viewUrl": "https://drive.google.com/file/d/1Sgm-058eUJVuNPbmObiu0zUoupCmeAdA/view",
+        "directUrl": "https://drive.google.com/uc?export=download&id=1Sgm-058eUJVuNPbmObiu0zUoupCmeAdA",
+        "sizeMB": 0.87,
+        "relativePath": "project-assets/_bonus-extra-projects/images/vowcraft-pos-showcase-1080p.png"
+      }
+    ]
+  }
+}

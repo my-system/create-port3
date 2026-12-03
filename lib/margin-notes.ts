@@ -82,12 +82,12 @@ export const MARGIN_NOTES_CATALOG: MarginNoteDefinition[] = [
     chapterId: 'plates',
     side: 'left',
     title: {
-      en: 'VECTOR PRECISION OVER RASTER',
-      id: 'PRESISI VEKTOR ASLI',
+      en: 'CURATED LIVE DEMOS & SHORT REELS',
+      id: 'LIVE DEMO & KLIP RINGAN',
     },
     body: {
-      en: 'Plates render as live HTML typography and SVG schematics—guaranteeing optical sharpness at every DPR and real architectural clarity.',
-      id: 'Setiap plate dirender sebagai HTML dan skematik SVG asli—menjamin ketajaman optik di semua layar serta kejernihan struktur.',
+      en: 'Eight flagship plates pair live Vercel deployments with lightweight short MP4 clips, backed by a ten-project specialist archive below.',
+      id: 'Delapan karya utama memadukan live demo Vercel dengan klip MP4 pendek yang ringan, dilengkapi arsip sepuluh karya spesialis di bawahnya.',
     },
   },
   {

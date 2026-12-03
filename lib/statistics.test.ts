@@ -8,10 +8,13 @@ import {
   computeReadingProgress,
   computeChapterProgress,
   resolveSectionTarget,
+  selectPreferredPreviewVideo,
+  filterCatalogByCategory,
   computeChapterFlipDirection,
   resolveSwipeTurn,
   computePaginatedBookProgress,
   computeViewportPositionMetrics,
+  computeTopReadingIndicatorState,
   resolveAmbientSoundscapeState,
   resolveMonographKeyAction,
   getAdjacentPlateIndex,
@@ -142,12 +145,42 @@ test('resolveSectionTarget and computeChapterFlipDirection handle all chapter ro
     chapterId: 'practice',
     subAnchorId: 'act-profile',
   });
+  assert.deepEqual(resolveSectionTarget('act-archive'), {
+    chapterId: 'plates',
+    subAnchorId: 'act-archive',
+  });
   assert.equal(computeChapterFlipDirection('index', 'plates', order), 1);
   assert.equal(computeChapterFlipDirection('commission', 'plates', order), -1);
   assert.equal(resolveSwipeTurn(-96, 14), 1);
   assert.equal(resolveSwipeTurn(110, -18), -1);
   assert.equal(resolveSwipeTurn(-40, 5), 0);
   assert.equal(resolveSwipeTurn(-90, 85), 0);
+});
+
+test('selectPreferredPreviewVideo prioritizes short clips and filterCatalogByCategory filters cleanly', () => {
+  const chosen = selectPreferredPreviewVideo([
+    { fileName: 'nusa-meridian-motion-showcase.mp4', sizeMB: 17.45 },
+    { fileName: 'nusa-meridian-demo-short.mp4', sizeMB: 4.1 },
+  ]);
+  assert.equal(chosen?.fileName, 'nusa-meridian-demo-short.mp4');
+
+  const chosenShort = selectPreferredPreviewVideo([
+    { fileName: 'rebuildr-ai-60fps-full.mp4', sizeMB: 14.78 },
+    { fileName: 'rebuildr-ai-clip-short.mp4', sizeMB: 1.5 },
+  ]);
+  assert.equal(chosenShort?.fileName, 'rebuildr-ai-clip-short.mp4');
+
+  const sample = [
+    { id: '1', category: 'Cinematic & Interactive Web' },
+    { id: '2', category: 'Web App & System' },
+    { id: '3', category: 'Cinematic & Interactive Web' },
+  ];
+  assert.equal(filterCatalogByCategory(sample, 'all').length, 3);
+  assert.equal(
+    filterCatalogByCategory(sample, 'Cinematic & Interactive Web').length,
+    2
+  );
+  assert.equal(filterCatalogByCategory(sample, 'Web App & System').length, 1);
 });
 
 test('computePaginatedBookProgress combines chapter index with vertical scroll depth cleanly', () => {
@@ -193,6 +226,38 @@ test('computeViewportPositionMetrics formats folio page numbers, clamps ratios, 
   assert.equal(end.pageNumber, 4);
   assert.equal(end.progressRatio, 1);
   assert.equal(end.formattedPercent, '100%');
+});
+
+test('computeTopReadingIndicatorState derives top rail fill, chapter segments, and leading tip cleanly', () => {
+  const order = ['index', 'plates', 'practice', 'commission'] as const;
+
+  const atStart = computeTopReadingIndicatorState('index', order, 0, []);
+  assert.equal(atStart.percent, 0);
+  assert.equal(atStart.showLeadingTip, false);
+  assert.equal(atStart.segments[0].status, 'active');
+
+  const midPlates = computeTopReadingIndicatorState('plates', order, 0.375, [
+    { id: 'index', progress: 1, status: 'read' },
+    { id: 'plates', progress: 0.5, status: 'active' },
+    { id: 'practice', progress: 0, status: 'upcoming' },
+    { id: 'commission', progress: 0, status: 'upcoming' },
+  ]);
+  assert.equal(midPlates.percent, 38);
+  assert.equal(midPlates.formattedPercent, '38%');
+  assert.equal(midPlates.activeChapterIndex, 1);
+  assert.equal(midPlates.activeChapterProgress, 0.5);
+  assert.equal(midPlates.leadingTipPercent, 37.5);
+  assert.equal(midPlates.showLeadingTip, true);
+
+  const atEnd = computeTopReadingIndicatorState('commission', order, 1.25, [
+    { id: 'index', progress: 1, status: 'read' },
+    { id: 'plates', progress: 1, status: 'read' },
+    { id: 'practice', progress: 1, status: 'read' },
+    { id: 'commission', progress: 1, status: 'active' },
+  ]);
+  assert.equal(atEnd.overallRatio, 1);
+  assert.equal(atEnd.formattedPercent, '100%');
+  assert.equal(atEnd.showLeadingTip, false);
 });
 
 test('resolveAmbientSoundscapeState begins on monograph reveal, fades out at end/close, and respects mute', () => {

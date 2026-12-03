@@ -2,9 +2,17 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ArrowUpRight, ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
+import {
+  X,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Copy,
+  Code2,
+} from 'lucide-react';
 import type { ExhibitionPlate, Locale } from '@/lib/monograph-data';
-import { PlateVisual } from './PlateVisuals';
+import { PlateMediaFrame } from './PlateMediaFrame';
 import { soundEngine } from '@/lib/sound-engine';
 
 interface PlateSpreadModalProps {
@@ -19,8 +27,8 @@ interface PlateSpreadModalProps {
 
 /**
  * Taschen-inspired 2-Page Book Spread Modal:
- * Left Page: Exhibition Plate Visual, Metadata & Live Preview Action
- * Right Page: Problem -> UX & Data Architecture -> Measurable Outcome
+ * Left Page: Interactive Short Video Reel / Cover / 1080p Showcase, Metadata, Live Demo & GitHub
+ * Right Page: Overview -> Key Features & Architecture -> Curatorial Highlight & Metrics
  * Footer: Direct Prev / Next Plate browsing + ArrowLeft / ArrowRight keyboard support
  */
 export function PlateSpreadModal({
@@ -54,11 +62,13 @@ export function PlateSpreadModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [plate, onClose, onNavigatePlate]);
 
+  const primaryUrl = plate ? plate.liveUrl ?? plate.githubUrl : '';
+
   const handleCopyPreviewUrl = async () => {
     if (!plate) return;
     soundEngine.playMechanicalClick();
     try {
-      await navigator.clipboard.writeText(plate.liveUrl);
+      await navigator.clipboard.writeText(primaryUrl);
     } catch {
       // Safe fallback when clipboard API is unavailable
     }
@@ -100,13 +110,17 @@ export function PlateSpreadModal({
                   ·
                 </span>
                 <span className="tabular-nums text-[#5C5852]">
-                  {String(plateIndex + 1).padStart(2, '0')} / {String(totalPlates).padStart(2, '0')}
+                  {String(plateIndex + 1).padStart(2, '0')} /{' '}
+                  {String(totalPlates).padStart(2, '0')}
                 </span>
-                <span aria-hidden="true" className="hidden sm:inline text-[#1C1B19]/30">
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline text-[#1C1B19]/30"
+                >
                   ·
                 </span>
                 <span className="hidden sm:inline text-[#5C5852]">
-                  {locale === 'en' ? '2-PAGE MONOGRAPH SPREAD' : 'BENTANGAN MONOGRAF 2 HALAMAN'}
+                  {plate.category}
                 </span>
               </div>
 
@@ -135,30 +149,44 @@ export function PlateSpreadModal({
                 }}
               />
 
-              {/* LEFT PAGE: Exhibition Plate & Specifications */}
+              {/* LEFT PAGE: Exhibition Media Stage & Technical Specifications */}
               <div className="flex flex-col justify-between gap-6 border-b border-[#1C1B19]/[0.14] p-6 sm:p-8 lg:border-b-0 lg:pr-10">
                 <div>
                   <h2
                     id="spread-modal-title"
-                    className="font-mono text-xl sm:text-2xl font-semibold tracking-[0.04em] text-[#1C1B19]"
+                    className="font-mono text-xl sm:text-[22px] font-semibold tracking-[0.02em] text-[#1C1B19]"
                   >
                     {plate.title}
                   </h2>
-                  <p className="mt-1 font-serif italic text-lg text-[#5C5852]">
+                  <p className="mt-1 font-serif italic text-[17px] text-[#5C5852]">
                     {plate.subtitle[locale]}
                   </p>
 
                   <div className="mt-5">
-                    <PlateVisual plateId={plate.id} />
+                    <PlateMediaFrame
+                      key={plate.id}
+                      media={plate.media}
+                      title={plate.title}
+                      locale={locale}
+                      mode="spread"
+                    />
                   </div>
 
-                  <dl className="mt-6 divide-y divide-[#1C1B19]/[0.12] border-y border-[#1C1B19]/[0.14] text-xs">
+                  <dl className="mt-5 divide-y divide-[#1C1B19]/[0.12] border-y border-[#1C1B19]/[0.14] text-xs">
                     <div className="flex justify-between gap-4 py-2.5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C5852]">
-                        {locale === 'en' ? 'Client' : 'Klien'}
+                        {locale === 'en' ? 'Category' : 'Kategori'}
                       </dt>
                       <dd className="text-right font-medium text-[#1C1B19]">
-                        {plate.client}
+                        {plate.category}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C5852]">
+                        {locale === 'en' ? 'Repository' : 'Repositori'}
+                      </dt>
+                      <dd className="text-right font-mono text-[11px] text-[#1C1B19]">
+                        my-system/{plate.repoName}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-4 py-2.5">
@@ -180,57 +208,72 @@ export function PlateSpreadModal({
                   </dl>
                 </div>
 
-                {/* Live Preview Action + Copy Link */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex items-center gap-2">
+                {/* Live Demo + GitHub + Copy Link Actions */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  {plate.liveUrl && (
                     <a
                       href={plate.liveUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => soundEngine.playMechanicalClick()}
-                      className="inline-flex items-center gap-2 bg-[#1C1B19] px-5 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F5F2EA] transition-colors hover:bg-[#9A7B4F] whitespace-nowrap"
+                      className="inline-flex items-center gap-2 bg-[#1C1B19] px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F5F2EA] transition-colors hover:bg-[#9A7B4F] whitespace-nowrap"
                     >
-                      <span>
-                        {locale === 'en' ? 'LIVE PREVIEW' : 'PRATINJAU LANGSUNG'}
-                      </span>
+                      <span>{locale === 'en' ? 'LIVE DEMO' : 'LIVE DEMO'}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
+                  )}
 
-                    <button
-                      type="button"
-                      onClick={handleCopyPreviewUrl}
-                      aria-label={locale === 'en' ? 'Copy preview URL' : 'Salin tautan preview'}
-                      className="inline-flex items-center gap-1.5 border border-[#1C1B19]/25 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#1C1B19] transition-colors hover:border-[#9A7B4F] hover:text-[#9A7B4F] cursor-pointer"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
-                          <span>{locale === 'en' ? 'COPIED' : 'DISALIN'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>URL</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  <a
+                    href={plate.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => soundEngine.playMechanicalClick()}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] transition-colors whitespace-nowrap ${
+                      plate.liveUrl
+                        ? 'border border-[#1C1B19] text-[#1C1B19] hover:border-[#9A7B4F] hover:text-[#9A7B4F]'
+                        : 'bg-[#1C1B19] text-[#F5F2EA] hover:bg-[#9A7B4F]'
+                    }`}
+                  >
+                    <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>GITHUB</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
 
-                  <span className="font-mono text-[10px] tracking-[0.08em] text-[#5C5852]">
-                    {plate.liveUrl.replace('https://', '')}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyPreviewUrl}
+                    aria-label={
+                      locale === 'en' ? 'Copy project URL' : 'Salin tautan proyek'
+                    }
+                    className="inline-flex items-center gap-1.5 border border-[#1C1B19]/25 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#1C1B19] transition-colors hover:border-[#9A7B4F] hover:text-[#9A7B4F] cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check
+                          className="h-3.5 w-3.5 text-[#9A7B4F]"
+                          aria-hidden="true"
+                        />
+                        <span>{locale === 'en' ? 'COPIED' : 'DISALIN'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>URL</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
-              {/* RIGHT PAGE: Problem -> UX/Data Architecture -> Measurable Outcome */}
+              {/* RIGHT PAGE: Overview -> Key Features -> Curatorial Highlight & Metrics */}
               <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:pl-10">
                 <div className="space-y-6">
                   <div>
                     <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#9A7B4F]">
-                      01 · {locale === 'en' ? 'PROBLEM STATEMENT' : 'PERUMUSAN MASALAH'}
+                      01 · {locale === 'en' ? 'PROJECT OVERVIEW' : 'IKHTISAR KARYA'}
                     </div>
                     <p className="mt-2 font-sans text-sm leading-[1.7] text-[#1C1B19]/90">
-                      {plate.spread.problem[locale]}
+                      {plate.summary[locale]}
                     </p>
                   </div>
 
@@ -238,32 +281,49 @@ export function PlateSpreadModal({
                     <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#9A7B4F]">
                       02 ·{' '}
                       {locale === 'en'
-                        ? 'UX & DATA ARCHITECTURE'
-                        : 'ARSITEKTUR UX & DATA'}
+                        ? 'KEY FEATURES & ARCHITECTURE'
+                        : 'FITUR UTAMA & ARSITEKTUR'}
                     </div>
-                    <p className="mt-2 font-sans text-sm leading-[1.7] text-[#1C1B19]/90">
-                      {plate.spread.architecture[locale]}
-                    </p>
+                    <ul className="mt-3 space-y-2.5 font-sans text-sm leading-relaxed text-[#1C1B19]/90">
+                      {plate.features[locale].map((feat) => (
+                        <li key={feat} className="flex items-baseline gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-xs text-[#9A7B4F]"
+                          >
+                            —
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div className="border-t border-[#1C1B19]/[0.12] pt-5">
                     <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#9A7B4F]">
-                      03 · {locale === 'en' ? 'MEASURABLE OUTCOME' : 'DAMPAK TERUKUR'}
+                      03 ·{' '}
+                      {locale === 'en'
+                        ? 'CURATORIAL HIGHLIGHT'
+                        : 'SOROTAN KURATORIAL'}
                     </div>
-                    <p className="mt-2 font-sans text-sm leading-[1.7] text-[#1C1B19]/90">
-                      {plate.spread.outcome[locale]}
+                    <p className="mt-2 font-serif italic text-[16px] leading-[1.6] text-[#5C5852]">
+                      &ldquo;{plate.whyShowcase[locale]}&rdquo;
                     </p>
                   </div>
 
-                  {/* Quantitative KPI Ledger */}
+                  {/* Signature Metrics Strip */}
                   <div className="grid grid-cols-3 gap-3 border-y border-[#1C1B19]/[0.16] py-4">
-                    {plate.spread.kpis.map((kpi) => (
-                      <div key={kpi.value}>
-                        <div className="font-mono text-lg sm:text-xl font-semibold tabular-nums text-[#1C1B19]">
-                          {kpi.value}
+                    {plate.metrics.map((metric, idx) => (
+                      <div key={metric}>
+                        <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#5C5852]">
+                          {idx === 0
+                            ? 'CORE ENGINE'
+                            : idx === 1
+                              ? 'SIGNATURE'
+                              : 'DELIVERY'}
                         </div>
-                        <div className="mt-1 font-sans text-[11px] leading-snug text-[#5C5852]">
-                          {kpi.label[locale]}
+                        <div className="mt-1 font-mono text-xs sm:text-[13px] font-semibold tracking-[0.06em] text-[#1C1B19]">
+                          {metric}
                         </div>
                       </div>
                     ))}
@@ -305,7 +365,10 @@ export function PlateSpreadModal({
               </button>
 
               <span className="hidden sm:inline font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#5C5852]">
-                ← / → {locale === 'en' ? 'TURN SPREAD · ESC CLOSE' : 'PINDAH PLATE · ESC TUTUP'}
+                ← / →{' '}
+                {locale === 'en'
+                  ? 'TURN SPREAD · ESC CLOSE'
+                  : 'PINDAH PLATE · ESC TUTUP'}
               </span>
 
               <button

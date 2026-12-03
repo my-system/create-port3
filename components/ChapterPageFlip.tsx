@@ -1,38 +1,57 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
 import { CHAPTERS, type ChapterId, type Locale } from '@/lib/monograph-data';
 import { resolveSwipeTurn } from '@/lib/statistics';
+import {
+  applyPeelOverscroll,
+  createInitialPeelState,
+  isScrollAtBottom,
+  syncPeelWithScroll,
+  tickPeelRelaxation,
+  type PeelState,
+} from '@/lib/page-turn-peel';
+import { PaperCornerPeel, PaperPeelFooterCue } from './PaperCornerPeel';
 import { soundEngine } from '@/lib/sound-engine';
 
 interface ChapterPageFlipProps {
   activeChapter: ChapterId;
   direction: 1 | -1;
   locale: Locale;
+  peelEnabled: boolean;
   onSelectChapter: (chapterId: ChapterId) => void;
   children: React.ReactNode;
 }
 
-const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const BOOK_TURN_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
- * Editorial Monograph Page-Flip Slide Stage:
- * Uses Framer Motion (motion/react) AnimatePresence with `mode="popLayout"` so outgoing
- * and incoming chapters glide simultaneously in a continuous horizontal editorial scroll
- * motion—zero blank pause between folios—paired with a subtle perspective page-turn fold,
- * a binding-spine shadow sweep, and horizontal touch-swipe chapter navigation.
+ * Physical Cotton-Paper Monograph Page-Turn Stage:
+ * - Renders a tactile 3D book-sheet page turn (hinged on the binding spine with
+ *   casting gutter shadow, specular fold sheen, and unfolding cotton sheet reveal).
+ * - Implements the deliberate Bottom-Overscroll Paper-Corner Peel mechanism:
+ *   reaching the bottom never flips prematurely; a momentum rest guard lets the
+ *   user read calmly, and only sustained deliberate downward scrolling past the
+ *   bottom peels the physical paper corner (0% -> 100%) to turn the sheet.
  */
 export function ChapterPageFlip({
   activeChapter,
   direction,
   locale,
+  peelEnabled,
   onSelectChapter,
   children,
 }: ChapterPageFlipProps) {
   const prefersReducedMotion = useReducedMotion();
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const lastTouchYRef = useRef<number | null>(null);
+
+  const [peelState, setPeelState] = useState<PeelState>(() =>
+    createInitialPeelState()
+  );
+  const peelStateRef = useRef<PeelState>(peelState);
 
   const currentIdx = Math.max(
     0,
@@ -45,37 +64,181 @@ export function ChapterPageFlip({
   const folioNumber = String(currentIdx + 1).padStart(2, '0');
   const totalFolios = String(CHAPTERS.length).padStart(2, '0');
 
+  const canTurnNext = Boolean(nextChapter) && peelEnabled;
+
+  const updatePeelState = useCallback((next: PeelState) => {
+    const prev = peelStateRef.current;
+    peelStateRef.current = next;
+    if (
+      prev.phase === next.phase &&
+      Math.abs(prev.progress - next.progress) < 0.002 &&
+      prev.arrivedAtBottomMs === next.arrivedAtBottomMs
+    ) {
+      return;
+    }
+    setPeelState(next);
+  }, []);
+
+  const triggerTurnNext = useCallback(() => {
+    if (!nextChapter) return;
+    soundEngine.playPaperRustle();
+    onSelectChapter(nextChapter.id);
+  }, [nextChapter, onSelectChapter]);
+
+  // Reset peel cleanly whenever chapter changes or peel is disabled (e.g., modal open)
+  useEffect(() => {
+    const reset = createInitialPeelState();
+    peelStateRef.current = reset;
+    const timer = window.setTimeout(() => {
+      setPeelState(reset);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [activeChapter, peelEnabled]);
+
+  // Listen to scroll + wheel + touch pull-at-bottom to drive the deliberate corner peel
+  useEffect(() => {
+    if (!canTurnNext) return;
+
+    const checkAtBottom = () =>
+      isScrollAtBottom(
+        window.scrollY,
+        document.documentElement.scrollHeight,
+        window.innerHeight
+      );
+
+    const handleScroll = () => {
+      const next = syncPeelWithScroll(peelStateRef.current, {
+        atBottom: checkAtBottom(),
+        canTurnNext: true,
+        nowMs: performance.now(),
+      });
+      updatePeelState(next);
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      // Ignore predominantly horizontal trackpad swipes
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.3) return;
+
+      const atBottom = checkAtBottom();
+      const result = applyPeelOverscroll(peelStateRef.current, {
+        deltaY: e.deltaY,
+        atBottom,
+        canTurnNext: true,
+        nowMs: performance.now(),
+      });
+      updatePeelState(result.state);
+      if (result.shouldTriggerTurn) {
+        triggerTurnNext();
+      }
+    };
+
+    const handleWindowTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      lastTouchYRef.current = t ? t.clientY : null;
+    };
+
+    const handleWindowTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t || lastTouchYRef.current === null) return;
+      const pullDeltaY = lastTouchYRef.current - t.clientY; // positive when dragging upward (scrolling down)
+      lastTouchYRef.current = t.clientY;
+      if (Math.abs(pullDeltaY) < 1.5) return;
+
+      const atBottom = checkAtBottom();
+      const result = applyPeelOverscroll(peelStateRef.current, {
+        deltaY: pullDeltaY * 1.5,
+        atBottom,
+        canTurnNext: true,
+        nowMs: performance.now(),
+      });
+      updatePeelState(result.state);
+      if (result.shouldTriggerTurn) {
+        triggerTurnNext();
+      }
+    };
+
+    // Initial check after flip settles (covers short pages like CH. 01 Index)
+    const settleTimer = window.setTimeout(handleScroll, 580);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: true });
+    window.addEventListener('touchstart', handleWindowTouchStart, {
+      passive: true,
+    });
+    window.addEventListener('touchmove', handleWindowTouchMove, {
+      passive: true,
+    });
+
+    return () => {
+      window.clearTimeout(settleTimer);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('touchstart', handleWindowTouchStart);
+      window.removeEventListener('touchmove', handleWindowTouchMove);
+    };
+  }, [canTurnNext, activeChapter, updatePeelState, triggerTurnNext]);
+
+  // Lightweight RAF timer ONLY while resting (waiting out momentum guard) or peeling (decay when paused)
+  useEffect(() => {
+    if (peelState.phase !== 'resting' && peelState.phase !== 'peeling') {
+      return;
+    }
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dtSec = (now - lastTime) / 1000;
+      lastTime = now;
+
+      const next = tickPeelRelaxation(peelStateRef.current, now, dtSec);
+      updatePeelState(next);
+
+      if (next.phase === 'resting' || next.phase === 'peeling') {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [peelState.phase, updatePeelState]);
+
+  // Physical 3D Book-Sheet Page Turn Variants
   const variants = {
     enter: (dir: 1 | -1) =>
       prefersReducedMotion
         ? { opacity: 0 }
         : {
-            x: dir > 0 ? '22%' : '-22%',
-            rotateY: dir > 0 ? 5.5 : -5.5,
-            scale: 0.985,
+            x: dir > 0 ? '8%' : '-8%',
+            rotateY: dir > 0 ? 14 : -14,
+            scale: 0.982,
             opacity: 0,
+            filter: 'brightness(0.95)',
           },
     center: {
       x: '0%',
       rotateY: 0,
       scale: 1,
       opacity: 1,
+      filter: 'brightness(1)',
       transition: {
-        duration: prefersReducedMotion ? 0.2 : 0.56,
-        ease: EDITORIAL_EASE,
+        duration: prefersReducedMotion ? 0.2 : 0.72,
+        ease: BOOK_TURN_EASE,
       },
     },
     exit: (dir: 1 | -1) =>
       prefersReducedMotion
         ? { opacity: 0, transition: { duration: 0.16 } }
         : {
-            x: dir > 0 ? '-18%' : '18%',
-            rotateY: dir > 0 ? -4.5 : 4.5,
-            scale: 0.985,
+            x: dir > 0 ? '-14%' : '14%',
+            rotateY: dir > 0 ? -46 : 46,
+            skewY: dir > 0 ? -1.4 : 1.4,
+            scale: 0.96,
             opacity: 0,
+            filter: 'brightness(0.92)',
             transition: {
-              duration: 0.44,
-              ease: EDITORIAL_EASE,
+              duration: 0.58,
+              ease: BOOK_TURN_EASE,
             },
           },
   };
@@ -107,15 +270,16 @@ export function ChapterPageFlip({
   };
 
   return (
-    <div
-      data-testid="chapter-flip-stage"
-      data-active-chapter={activeChapter}
-      data-flip-direction={direction > 0 ? 'forward' : 'backward'}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      className="relative w-full overflow-x-clip"
-      style={{ perspective: '2000px' }}
-    >
+    <>
+      <div
+        data-testid="chapter-flip-stage"
+        data-active-chapter={activeChapter}
+        data-flip-direction={direction > 0 ? 'forward' : 'backward'}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative w-full overflow-x-clip"
+        style={{ perspective: '2400px' }}
+      >
       <AnimatePresence mode="popLayout" custom={direction} initial={false}>
         <motion.div
           key={activeChapter}
@@ -126,31 +290,52 @@ export function ChapterPageFlip({
           exit="exit"
           style={{
             willChange: 'transform, opacity',
-            transformOrigin: direction > 0 ? '0% 42%' : '100% 42%',
+            transformOrigin: direction > 0 ? '0% 48%' : '100% 48%',
+            transformStyle: 'preserve-3d',
+            backfaceVisibility: 'hidden',
           }}
           className="relative w-full"
         >
-          {/* Binding-Spine Crease & Paper-Edge Shadow Sweep during simultaneous horizontal page-flip */}
+          {/* Physical Book-Page Shadow Veil & Specular Fold Sheen Sweeping Across the Cotton Paper */}
           {!prefersReducedMotion && (
-            <motion.div
-              aria-hidden="true"
-              initial={{
-                opacity: 0.34,
-                x: direction > 0 ? '28%' : '-28%',
-              }}
-              animate={{
-                opacity: 0,
-                x: direction > 0 ? '-38%' : '38%',
-              }}
-              transition={{ duration: 0.58, ease: EDITORIAL_EASE }}
-              className="pointer-events-none absolute inset-0 z-10"
-              style={{
-                background:
-                  direction > 0
-                    ? 'linear-gradient(90deg, rgba(28,27,25,0.08) 0%, rgba(154,123,79,0.09) 14%, transparent 48%)'
-                    : 'linear-gradient(270deg, rgba(28,27,25,0.08) 0%, rgba(154,123,79,0.09) 14%, transparent 48%)',
-              }}
-            />
+            <>
+              {/* Spine-hinge shadow lifting off the newly revealed page */}
+              <motion.div
+                aria-hidden="true"
+                initial={{
+                  opacity: 0.42,
+                  x: direction > 0 ? '24%' : '-24%',
+                }}
+                animate={{
+                  opacity: 0,
+                  x: direction > 0 ? '-65%' : '65%',
+                }}
+                transition={{ duration: 0.72, ease: BOOK_TURN_EASE }}
+                className="pointer-events-none absolute inset-0 z-10"
+                style={{
+                  background:
+                    direction > 0
+                      ? 'linear-gradient(90deg, rgba(28,27,25,0.16) 0%, rgba(154,123,79,0.14) 12%, rgba(255,253,248,0.45) 22%, rgba(28,27,25,0.06) 36%, transparent 62%)'
+                      : 'linear-gradient(270deg, rgba(28,27,25,0.16) 0%, rgba(154,123,79,0.14) 12%, rgba(255,253,248,0.45) 22%, rgba(28,27,25,0.06) 36%, transparent 62%)',
+                }}
+              />
+              {/* Left/right binding crease darkening briefly as the sheet opens */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0.28 }}
+                animate={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: BOOK_TURN_EASE }}
+                className={`pointer-events-none absolute inset-y-0 z-10 w-16 ${
+                  direction > 0 ? 'left-0' : 'right-0'
+                }`}
+                style={{
+                  background:
+                    direction > 0
+                      ? 'linear-gradient(90deg, rgba(28,27,25,0.15) 0%, transparent 100%)'
+                      : 'linear-gradient(270deg, rgba(28,27,25,0.15) 0%, transparent 100%)',
+                }}
+              />
+            </>
           )}
 
           {/* Active Chapter Folio Content */}
@@ -164,7 +349,7 @@ export function ChapterPageFlip({
                 ? 'Turn monograph chapter pages'
                 : 'Buka halaman bab monograf'
             }
-            className="mt-6 mb-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#1C1B19]/[0.16] pt-7"
+            className="mt-6 mb-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#1C1B19]/[0.16] pt-7"
           >
             {/* Left: Previous Chapter */}
             <div className="min-w-[160px]">
@@ -248,7 +433,9 @@ export function ChapterPageFlip({
                       {locale === 'en' ? 'END OF MONOGRAPH' : 'AKHIR MONOGRAF'}
                     </span>
                     <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#1C1B19] transition-colors group-hover:text-[#9A7B4F]">
-                      {locale === 'en' ? 'RETURN TO CH. 01 · INDEX' : 'KEMBALI KE CH. 01 · INDEKS'}
+                      {locale === 'en'
+                        ? 'RETURN TO CH. 01 · INDEX'
+                        : 'KEMBALI KE CH. 01 · INDEKS'}
                     </span>
                   </div>
                   <RotateCcw
@@ -259,8 +446,28 @@ export function ChapterPageFlip({
               )}
             </div>
           </nav>
+
+          {/* Bottom Overscroll Paper-Corner Peel Tension Cue */}
+          <div className="mb-14">
+            <PaperPeelFooterCue
+              phase={peelState.phase}
+              progress={peelState.progress}
+              nextChapter={nextChapter}
+              locale={locale}
+            />
+          </div>
         </motion.div>
       </AnimatePresence>
-    </div>
+      </div>
+
+      {/* Physical 3D Bottom-Right Paper Corner Peel Overlay (anchored flush to viewport corner) */}
+      <PaperCornerPeel
+        phase={peelState.phase}
+        progress={peelState.progress}
+        nextChapter={nextChapter}
+        locale={locale}
+        onTurnNow={triggerTurnNext}
+      />
+    </>
   );
 }

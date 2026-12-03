@@ -175,7 +175,7 @@ export function CvPrintModal({ open, locale, onClose }: CvPrintModalProps) {
                     id="cv-modal-title"
                     className="mt-1.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#1C1B19]"
                   >
-                    Yusuf
+                    {STUDIO_PROFILE.name}
                   </h2>
                   <p className="mt-1 font-serif italic text-lg text-[#5C5852]">
                     {STUDIO_PROFILE.roleLine}
@@ -184,6 +184,7 @@ export function CvPrintModal({ open, locale, onClose }: CvPrintModalProps) {
 
                 <div className="space-y-1 font-mono text-[10.5px] text-[#5C5852] sm:text-right">
                   <p className="text-[#1C1B19] font-medium">{STUDIO_PROFILE.email}</p>
+                  <p>github.com/my-system</p>
                   <p>
                     {STUDIO_PROFILE.location} · {STUDIO_PROFILE.timezone}
                   </p>
