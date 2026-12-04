@@ -645,3 +645,84 @@ export function evaluateVideoRevealPhase(
   }
   return 'opening';
 }
+
+export interface ScrollGuideInput {
+  scrollY: number;
+  documentHeight: number;
+  viewportHeight: number;
+  contentRevealed: boolean;
+  hasOpenOverlay: boolean;
+  peelActive: boolean;
+  longContentMultiplier?: number;
+  minScrollablePx?: number;
+  bottomHideThresholdPx?: number;
+}
+
+export interface ScrollGuideState {
+  visible: boolean;
+  isLongContent: boolean;
+  localProgress: number;
+  percent: number;
+  formattedPercent: string;
+  remainingPx: number;
+  nextScrollTargetY: number;
+}
+
+/**
+ * Pure visibility & scroll-step calculator for the subtle bottom-right monograph
+ * scroll indicator. Appears exclusively on long scrollable chapters while vertical
+ * content remains below the fold, and yields cleanly once near the bottom fold,
+ * during corner-peel gestures, or while any modal/drawer/showcase overlay is active.
+ */
+export function computeScrollGuideState(
+  input: ScrollGuideInput
+): ScrollGuideState {
+  const viewportHeight =
+    Number.isFinite(input.viewportHeight) && input.viewportHeight > 0
+      ? input.viewportHeight
+      : 0;
+  const documentHeight =
+    Number.isFinite(input.documentHeight) && input.documentHeight > 0
+      ? input.documentHeight
+      : 0;
+  const scrollable = Math.max(0, documentHeight - viewportHeight);
+  const clampedScrollY = Math.max(
+    0,
+    Math.min(scrollable, Number.isFinite(input.scrollY) ? input.scrollY : 0)
+  );
+
+  const multiplier = input.longContentMultiplier ?? 1.35;
+  const minScrollablePx = input.minScrollablePx ?? 260;
+  const bottomHideThresholdPx = input.bottomHideThresholdPx ?? 140;
+
+  const isLongContent =
+    viewportHeight > 0 &&
+    scrollable >= minScrollablePx &&
+    documentHeight >= viewportHeight * multiplier;
+
+  const localProgress = scrollable > 0 ? clampedScrollY / scrollable : 0;
+  const percent = Math.round(localProgress * 100);
+  const remainingPx = Math.max(0, Math.round(scrollable - clampedScrollY));
+
+  const visible =
+    input.contentRevealed &&
+    !input.hasOpenOverlay &&
+    !input.peelActive &&
+    isLongContent &&
+    remainingPx > bottomHideThresholdPx &&
+    localProgress < 0.94;
+
+  const stepPx = Math.max(220, Math.round(viewportHeight * 0.72));
+  const nextScrollTargetY = Math.min(scrollable, Math.round(clampedScrollY + stepPx));
+
+  return {
+    visible,
+    isLongContent,
+    localProgress,
+    percent,
+    formattedPercent: `${String(percent).padStart(2, '0')}%`,
+    remainingPx,
+    nextScrollTargetY,
+  };
+}
+

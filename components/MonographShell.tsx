@@ -19,6 +19,7 @@ import {
 import {
   computeChapterFlipDirection,
   computePaginatedBookProgress,
+  computeScrollGuideState,
   getAdjacentPlateIndex,
   resolveAmbientSoundscapeState,
   resolveMonographKeyAction,
@@ -40,6 +41,7 @@ import { IntroMonograph } from './IntroMonograph';
 import { RunningHeader } from './RunningHeader';
 import { TopReadingProgress } from './TopReadingProgress';
 import { ViewportProgressBar } from './ViewportProgressBar';
+import { ScrollGuideIndicator } from './ScrollGuideIndicator';
 import { MarginNotesOverlay } from './MarginNotesOverlay';
 import { PaperCornerPeel, PaperPeelFooterCue } from './PaperCornerPeel';
 import { ActHero } from './ActHero';
@@ -87,6 +89,11 @@ export function MonographShell({
   const [flipDirection, setFlipDirection] = useState<1 | -1>(1);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [readingProgress, setReadingProgress] = useState<number>(0);
+  const [scrollMetrics, setScrollMetrics] = useState<{
+    scrollY: number;
+    documentHeight: number;
+    viewportHeight: number;
+  }>({ scrollY: 0, documentHeight: 0, viewportHeight: 0 });
   const [chapterSegments, setChapterSegments] = useState<
     ChapterProgressSegment[]
   >(() =>
@@ -228,17 +235,36 @@ export function MonographShell({
     const measureScroll = () => {
       rafId = null;
       const scrollY = window.scrollY;
+      const documentHeight = document.documentElement.scrollHeight;
+      const viewportHeight = window.innerHeight;
       const snapshot = computePaginatedBookProgress(
         activeChapter,
         CHAPTER_ORDER,
         scrollY,
-        document.documentElement.scrollHeight,
-        window.innerHeight
+        documentHeight,
+        viewportHeight
       );
 
       setIsScrolled(scrollY > 24);
       setReadingProgress(snapshot.overallProgress);
       setChapterSegments(snapshot.segments);
+      setScrollMetrics((prev) => {
+        const nextY = Math.round(scrollY);
+        const nextDocH = Math.round(documentHeight);
+        const nextVpH = Math.round(viewportHeight);
+        if (
+          prev.scrollY === nextY &&
+          prev.documentHeight === nextDocH &&
+          prev.viewportHeight === nextVpH
+        ) {
+          return prev;
+        }
+        return {
+          scrollY: nextY,
+          documentHeight: nextDocH,
+          viewportHeight: nextVpH,
+        };
+      });
     };
 
     const scheduleMeasure = () => {
@@ -893,6 +919,19 @@ export function MonographShell({
       ? showcaseBeat.peelProgress
       : peelState.progress;
 
+  const scrollGuideState = computeScrollGuideState({
+    scrollY: scrollMetrics.scrollY,
+    documentHeight: scrollMetrics.documentHeight,
+    viewportHeight: scrollMetrics.viewportHeight,
+    contentRevealed,
+    hasOpenOverlay: hasOpenOverlay || isShowcaseActive,
+    peelActive: displayedPeelPhase !== 'idle',
+  });
+
+  const handleScrollGuideStep = useCallback((targetY: number) => {
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }, []);
+
   return (
     <FirebaseErrorBoundary>
       <div
@@ -923,7 +962,7 @@ export function MonographShell({
         <motion.div
           initial={initialAutostart ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: contentRevealed ? 1 : 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className={`no-print relative z-20 flex min-h-screen flex-col ${
             contentRevealed ? '' : 'pointer-events-none select-none'
           }`}
@@ -1064,7 +1103,10 @@ export function MonographShell({
                       <ActHero
                         locale={locale}
                         marginNotesOn={effectiveMarginNotesOn}
-                        revealed={contentRevealed}
+                        revealed={
+                          contentRevealed &&
+                          !Boolean(showcaseBeat?.showShowreelPremiere)
+                        }
                         forcedHoveredIndex={
                           isShowcaseActive && showcaseBeat?.chapterId === 'index'
                             ? showcaseBeat.tocPreviewIndex
@@ -1226,6 +1268,13 @@ export function MonographShell({
               </div>
             </main>
           </div>
+
+          {/* Subtle Animated Bottom-Right Scroll Guide for Long Monograph Chapters */}
+          <ScrollGuideIndicator
+            state={scrollGuideState}
+            locale={locale}
+            onScrollStep={handleScrollGuideStep}
+          />
 
           {/* Physical 3D Viewport Bottom-Right Paper Corner Peel Overlay (outside perspective wrapper) */}
           <PaperCornerPeel

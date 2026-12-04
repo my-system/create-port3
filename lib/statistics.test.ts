@@ -18,6 +18,7 @@ import {
   resolveAmbientSoundscapeState,
   resolveMonographKeyAction,
   getAdjacentPlateIndex,
+  computeScrollGuideState,
 } from './statistics';
 
 test('validateCommissionSlip rejects empty, invalid, or oversized inputs without bypassing validation', () => {
@@ -370,3 +371,93 @@ test('getAdjacentPlateIndex wraps cleanly across exhibition plates', () => {
   assert.equal(getAdjacentPlateIndex(3, 4, 'next'), 0);
   assert.equal(getAdjacentPlateIndex(1, 4, 'next'), 2);
 });
+
+test('computeScrollGuideState shows only on long content and yields near bottom, peel, or overlays', () => {
+  // Short viewport-fitting page stays quiet
+  const shortPage = computeScrollGuideState({
+    scrollY: 0,
+    documentHeight: 1020,
+    viewportHeight: 900,
+    contentRevealed: true,
+    hasOpenOverlay: false,
+    peelActive: false,
+  });
+  assert.equal(shortPage.isLongContent, false);
+  assert.equal(shortPage.visible, false);
+
+  // Long chapter at top reveals guide with smooth downward step target
+  const longTop = computeScrollGuideState({
+    scrollY: 0,
+    documentHeight: 3200,
+    viewportHeight: 900,
+    contentRevealed: true,
+    hasOpenOverlay: false,
+    peelActive: false,
+  });
+  assert.equal(longTop.isLongContent, true);
+  assert.equal(longTop.visible, true);
+  assert.equal(longTop.percent, 0);
+  assert.equal(longTop.formattedPercent, '00%');
+  assert.equal(longTop.nextScrollTargetY, 648);
+
+  // Mid-chapter updates local progress accurately
+  const longMid = computeScrollGuideState({
+    scrollY: 1150,
+    documentHeight: 3200,
+    viewportHeight: 900,
+    contentRevealed: true,
+    hasOpenOverlay: false,
+    peelActive: false,
+  });
+  assert.equal(longMid.visible, true);
+  assert.equal(longMid.percent, 50);
+  assert.equal(longMid.formattedPercent, '50%');
+  assert.equal(longMid.nextScrollTargetY, 1798);
+
+  // Near bottom yields gracefully before PaperCornerPeel
+  const nearBottom = computeScrollGuideState({
+    scrollY: 2200,
+    documentHeight: 3200,
+    viewportHeight: 900,
+    contentRevealed: true,
+    hasOpenOverlay: false,
+    peelActive: false,
+  });
+  assert.equal(nearBottom.visible, false);
+
+  // Yields while peel gesture, modal overlay, or closed intro is active
+  assert.equal(
+    computeScrollGuideState({
+      scrollY: 400,
+      documentHeight: 3200,
+      viewportHeight: 900,
+      contentRevealed: true,
+      hasOpenOverlay: false,
+      peelActive: true,
+    }).visible,
+    false
+  );
+  assert.equal(
+    computeScrollGuideState({
+      scrollY: 400,
+      documentHeight: 3200,
+      viewportHeight: 900,
+      contentRevealed: true,
+      hasOpenOverlay: true,
+      peelActive: false,
+    }).visible,
+    false
+  );
+  assert.equal(
+    computeScrollGuideState({
+      scrollY: 0,
+      documentHeight: 3200,
+      viewportHeight: 900,
+      contentRevealed: false,
+      hasOpenOverlay: false,
+      peelActive: false,
+    }).visible,
+    false
+  );
+});
+
