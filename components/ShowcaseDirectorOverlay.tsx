@@ -257,6 +257,7 @@ export function ShowcaseDirectorOverlay({
 }: ShowcaseDirectorOverlayProps) {
   const isActive = timeline.status !== 'idle';
   const isPlaying = timeline.status === 'playing';
+  const isPaused = timeline.status === 'paused';
   const isCompleted = timeline.status === 'completed';
   const activeScene =
     SHOWCASE_SCENES[timeline.sceneIndex] ?? SHOWCASE_SCENES[0];
@@ -269,7 +270,7 @@ export function ShowcaseDirectorOverlay({
         {isActive && showClosingFinale && (
           <ReversedBookClosingFinale
             isCompleted={isCompleted}
-            isPaused={timeline.status === 'paused'}
+            isPaused={isPaused}
             closingCoverReady={closingCoverReady}
             speed={timeline.speed}
             soundEnabled={soundEnabled}
@@ -280,9 +281,9 @@ export function ShowcaseDirectorOverlay({
         )}
       </AnimatePresence>
 
-      {/* Unobtrusive Editorial Showcase Director Control Bar */}
+      {/* Showcase Director Timeline Bar — hidden during active playback for an unobstructed cinema run; surfaces only when paused */}
       <AnimatePresence>
-        {isActive && !isCompleted && (
+        {isPaused && (
           <motion.aside
             key="showcase-director-bar"
             data-testid="showcase-director-bar"
